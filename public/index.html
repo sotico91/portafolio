@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edgar David Velasco Pinzón — Senior Backend Engineer</title>
+<meta name="description" content="Senior Backend Engineer · Java · Spring Boot · Microservicios · AWS / Azure">
+<!-- Link previews (WhatsApp, LinkedIn, Slack…) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cv.edgarvelasco.workers.dev/">
+<meta property="og:title" content="Edgar David Velasco Pinzón · Senior Backend Engineer">
+<meta property="og:description" content="Portafolio interactivo: Java, Spring Boot, microservicios, AWS y Azure. Recorrido guiado con voz y terminal para explorarlo.">
+<meta property="og:image" content="https://cv.edgarvelasco.workers.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_CO">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2338bdf8'/><text x='50%' y='56%' font-family='Arial' font-weight='700' font-size='28' fill='%230b1220' text-anchor='middle' dominant-baseline='middle'>EV</text></svg>">
+<script>
+  // Apply saved theme/lang before paint to avoid flicker
+  (function () {
+    var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    document.documentElement.setAttribute('data-theme', t);
+    var l = localStorage.getItem('lang') || ((navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es');
+    document.documentElement.setAttribute('lang', l);
+  })();
+</script>
+<style>
+  :root {
+    --bg: #0b1220; --bg-2: #111a2e; --card: #131d33; --border: #22304d;
+    --text: #e6edf7; --muted: #94a3b8; --accent: #38bdf8; --accent-2: #a78bfa;
+    --chip: #1a2742; --shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  [data-theme="light"] {
+    --bg: #f7f9fc; --bg-2: #eef2f8; --card: #ffffff; --border: #dbe3ef;
+    --text: #0f172a; --muted: #52607a; --accent: #0369a1; --accent-2: #6d28d9;
+    --chip: #eaf1fb; --shadow: 0 10px 30px rgba(15,23,42,.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+    transition: background .25s, color .25s;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .logo { font-weight: 800; letter-spacing: .5px; color: var(--text); }
+  .logo span { color: var(--accent); }
+  .links { display: flex; gap: 22px; }
+  .links a { color: var(--muted); font-size: .93rem; }
+  .links a:hover { color: var(--text); text-decoration: none; }
+  .controls { display: flex; gap: 8px; }
+  .btn-icon {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    height: 36px; min-width: 36px; padding: 0 10px; border-radius: 10px; cursor: pointer;
+    font: inherit; font-size: .85rem; font-weight: 600;
+  }
+  .btn-icon:hover { border-color: var(--accent); }
+  .btn-icon:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Hero */
+  header.hero { padding: 96px 0 72px; position: relative; overflow: hidden; }
+  header.hero::before {
+    content: ""; position: absolute; inset: -40% -10% auto auto; width: 620px; height: 620px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%);
+    pointer-events: none;
+  }
+  .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .8rem; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.1; margin: 14px 0 12px; letter-spacing: -1px; }
+  .role { font-size: clamp(1.1rem, 2.3vw, 1.4rem); color: var(--muted); }
+  .role b { color: var(--text); font-weight: 600; }
+  .hero p.lead { max-width: 680px; margin-top: 20px; color: var(--muted); font-size: 1.05rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px;
+    font-weight: 600; border: 1px solid var(--border); color: var(--text); background: var(--card);
+  }
+  .btn.primary { background: var(--accent); color: #0b1220; border-color: var(--accent); }
+  [data-theme="light"] .btn.primary { color: #fff; }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .stats { display: flex; flex-wrap: wrap; gap: 36px; margin-top: 48px; }
+  .stat b { display: block; font-size: 1.9rem; color: var(--text); }
+  .stat span { color: var(--muted); font-size: .9rem; }
+
+  /* Sections */
+  section { padding: 72px 0; border-top: 1px solid var(--border); }
+  section:nth-of-type(even) { background: var(--bg-2); }
+  h2 { font-size: 1.8rem; margin-bottom: 8px; letter-spacing: -.5px; }
+  .sub { color: var(--muted); margin-bottom: 36px; }
+
+  /* Experience timeline */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
+  .job { position: relative; margin-bottom: 34px; }
+  .job::before {
+    content: ""; position: absolute; left: -28px; top: 7px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--bg); border: 3px solid var(--accent);
+  }
+  .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
+  .job h3 { font-size: 1.1rem; }
+  .job .when { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+  .job .org { color: var(--accent); font-weight: 600; font-size: .95rem; }
+  .job ul { margin: 10px 0 0 18px; color: var(--muted); }
+  .job li { margin-bottom: 4px; }
+  .job .client { margin-top: 12px; font-weight: 600; font-size: .95rem; }
+  .job .client span { color: var(--muted); font-weight: 400; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip {
+    background: var(--chip); border: 1px solid var(--border); color: var(--text);
+    padding: 4px 10px; border-radius: 999px; font-size: .8rem;
+  }
+
+  /* Skills */
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    box-shadow: var(--shadow); transition: transform .2s, border-color .2s;
+  }
+  .card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+  .card .icon { font-size: 1.5rem; margin-bottom: 8px; }
+
+  /* Projects */
+  .project { display: flex; flex-direction: column; }
+  .project:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .project .tag { font-size: .75rem; font-weight: 700; color: var(--accent-2); text-transform: uppercase; letter-spacing: 1px; }
+  .project p { color: var(--muted); margin: 8px 0 4px; flex: 1; font-size: .95rem; }
+  .project .repo { margin-top: 14px; font-weight: 600; font-size: .9rem; }
+  .project.featured { grid-column: 1 / -1; }
+
+  /* Education */
+  .edu-item { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px dashed var(--border); }
+  .edu-item:last-child { border-bottom: 0; }
+  .edu-item span { color: var(--muted); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .two-col h3 { margin-bottom: 12px; }
+  .courses li { margin: 0 0 8px 18px; color: var(--muted); }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact .cta { justify-content: center; }
+  footer { padding: 28px 0; color: var(--muted); text-align: center; font-size: .85rem; border-top: 1px solid var(--border); }
+
+  /* i18n: show only active language */
+  [data-lang]:not(.on) { display: none !important; }
+
+  @media (max-width: 760px) {
+    .links { display: none; }
+    .two-col { grid-template-columns: 1fr; }
+    header.hero { padding: 64px 0 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+  /* ===== Interactive layer ===== */
+  section, header.hero { scroll-margin-top: 64px; }
+  .btn { cursor: pointer; font: inherit; font-weight: 600; }
+  .btn-icon:disabled { opacity: .4; cursor: default; }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; background: var(--chip); padding: 1px 6px; border-radius: 6px; }
+
+  .typer { margin-top: 14px; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--accent); font-size: clamp(1rem, 2vw, 1.15rem); min-height: 1.7em; }
+  .caret { display: inline-block; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .card { background: radial-gradient(380px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--accent) 12%, transparent), transparent 45%), var(--card); }
+
+  /* Intro */
+  .intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px;
+    background: radial-gradient(circle at 50% 30%, #13213d, #05080f 70%); transition: opacity .5s, visibility .5s; }
+  .intro.hide { opacity: 0; visibility: hidden; }
+  .intro-box { width: min(680px, 100%); }
+  .term-win, .term { background: #0a0f1a; border: 1px solid #22304d; border-radius: 14px; overflow: hidden; }
+  .term-win { box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  .term { box-shadow: var(--shadow); }
+  .term-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #121a2b; border-bottom: 1px solid #22304d; color: #7b8aa5; font: 12px ui-monospace, Consolas, monospace; }
+  .term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; display: inline-block; }
+  .term-bar i:nth-child(2) { background: #febc2e; }
+  .term-bar i:nth-child(3) { background: #28c840; }
+  .term-bar span { margin-left: 8px; }
+  .term-body { padding: 18px; min-height: 230px; font: 14.5px/1.7 ui-monospace, "Cascadia Code", Consolas, monospace; color: #cfe3ff; white-space: pre-wrap; word-break: break-word; }
+  .term-body .c { color: #38bdf8; }
+  .term-body .ok { color: #4ade80; }
+  .term-body .dim { color: #7b8aa5; }
+  .term-body .err { color: #f87171; }
+  .term-body a { color: #a78bfa; }
+  .intro-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px; opacity: 0; transform: translateY(8px); transition: .4s; pointer-events: none; }
+  .intro-actions.show { opacity: 1; transform: none; pointer-events: auto; }
+  .intro .btn { background: #131d33; color: #e6edf7; border-color: #22304d; }
+  .intro .btn.primary { background: #38bdf8; color: #0b1220; border-color: #38bdf8; }
+  .intro-hint { text-align: center; color: #7b8aa5; font-size: .82rem; margin-top: 16px; }
+  .intro-hint button { background: none; border: 0; color: #7b8aa5; font: inherit; cursor: pointer; padding: 2px 4px; }
+  .intro-hint button.cur { color: #38bdf8; font-weight: 700; }
+
+  /* Guided tour */
+  body.touring header.hero, body.touring section { opacity: .28; filter: saturate(.5); transition: opacity .5s, filter .5s; }
+  body.touring .tour-focus { opacity: 1 !important; filter: none !important; }
+  .tour { position: fixed; right: 20px; bottom: 20px; z-index: 50; width: min(390px, calc(100% - 40px));
+    background: var(--card); border: 1px solid var(--accent); border-radius: 16px; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+  .tour[hidden] { display: none; }
+  .tour-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .tour-step { font-size: .75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); }
+  .tour p { min-height: 5em; font-size: .97rem; }
+  .tour-bar { height: 4px; background: var(--chip); border-radius: 4px; margin: 12px 0; overflow: hidden; }
+  .tour-bar div { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .4s; }
+  .tour-actions { display: flex; gap: 8px; justify-content: flex-end; }
+  .eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; margin-left: 8px; vertical-align: middle; }
+  .eq b { width: 3px; height: 3px; background: var(--accent); animation: eq .8s ease-in-out infinite; }
+  .eq b:nth-child(2) { animation-delay: .2s; }
+  .eq b:nth-child(3) { animation-delay: .4s; }
+  @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 12px; } }
+  .tour:not(.speaking) .eq { visibility: hidden; }
+
+  /* ===== Background layer: aurora + grid + node network + watermark ===== */
+  .bg-fx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .aurora { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .32; animation: drift 28s ease-in-out infinite alternate; }
+  .aurora.a1 { width: 55vmax; height: 55vmax; background: var(--accent); top: -22vmax; left: -18vmax; }
+  .aurora.a2 { width: 50vmax; height: 50vmax; background: var(--accent-2); bottom: -26vmax; right: -16vmax; animation-duration: 34s; }
+  .aurora.a3 { width: 34vmax; height: 34vmax; background: color-mix(in srgb, var(--accent) 50%, var(--accent-2)); top: 35%; left: 38%; opacity: .16; animation-duration: 40s; }
+  [data-theme="light"] .aurora { opacity: .3; }
+  [data-theme="light"] .aurora.a3 { opacity: .16; }
+  @keyframes drift { to { transform: translate(8vmax, 6vmax) scale(1.15); } }
+  .grid-bg { position: absolute; inset: 0;
+    background-image: linear-gradient(color-mix(in srgb, var(--text) 6%, transparent) 1px, transparent 1px),
+                      linear-gradient(90deg, color-mix(in srgb, var(--text) 6%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 25%, #000 25%, transparent 75%);
+            mask-image: radial-gradient(ellipse at 50% 25%, #000 25%, transparent 75%); }
+  #net { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .6; }
+  [data-theme="light"] #net { opacity: .55; }
+  .watermark { position: absolute; right: -3vw; bottom: -5vw; white-space: nowrap; user-select: none;
+    font: 800 clamp(150px, 26vw, 440px)/1 ui-monospace, "Cascadia Code", Consolas, monospace; letter-spacing: -.04em;
+    color: transparent; -webkit-text-stroke: 2px color-mix(in srgb, var(--accent) 24%, transparent);
+    transform: rotate(-8deg); }
+  [data-theme="light"] .watermark { -webkit-text-stroke-color: color-mix(in srgb, var(--accent) 26%, transparent); }
+  /* Let the background show through */
+  section:nth-of-type(even) { background: color-mix(in srgb, var(--bg-2) 55%, transparent); }
+  .card { background: radial-gradient(380px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--accent) 12%, transparent), transparent 45%),
+                      color-mix(in srgb, var(--card) 80%, transparent);
+          -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  @media (prefers-reduced-motion: reduce) { .aurora { animation: none; } }
+
+  [hidden] { display: none !important; }
+
+  /* Rumi showcase */
+  .rumi-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .tag-pill { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--accent-2); border: 1px solid color-mix(in srgb, var(--accent-2) 45%, transparent); border-radius: 999px; padding: 4px 12px; margin-bottom: 14px; }
+  .rumi-title { display: flex; align-items: center; gap: 12px; font-size: 2.2rem; }
+  .rumi-title img { border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+  .rumi-features { list-style: none; margin: 0 0 18px; display: grid; gap: 8px; }
+  .rumi-features li { color: var(--text); }
+  .btn.store { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .phone { position: relative; width: 290px; aspect-ratio: 598 / 1300; border-radius: 44px; padding: 12px;
+    background: linear-gradient(145deg, #2a2f3a, #0d1017); box-shadow: 0 30px 70px rgba(0,0,0,.45), inset 0 0 0 2px #3b4252;
+    transform: rotate(-3deg); transition: transform .5s ease; }
+  .phone:hover { transform: rotate(0deg) translateY(-6px); }
+  .phone-notch { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 92px; height: 26px; background: #000; border-radius: 20px; z-index: 3; }
+  .phone-screen { position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: #f3e6d8; }
+  .phone-screen .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity .6s ease, transform .6s ease; }
+  .phone-screen .shot.on { opacity: 1; transform: none; }
+  /* Live demo renders at iPhone size (390px) and is scaled down to the mockup screen */
+  .phone-screen iframe { position: absolute; top: 0; left: 0; width: 390px; height: 848px; border: 0; background: #f3e6d8; transform-origin: 0 0; }
+  .phone.live { transform: none; }
+  .phone.live .phone-screen { background: #1f4a5a; }          /* status-bar strip under the notch */
+  .phone.live .phone-screen iframe { top: 34px; }
+  .phone-dots { display: flex; gap: 8px; }
+  .phone-dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: color-mix(in srgb, var(--text) 25%, transparent); }
+  .phone-dots button.on { background: var(--accent); width: 22px; border-radius: 6px; }
+  @media (max-width: 860px) { .rumi-grid { grid-template-columns: 1fr; } .phone { width: 250px; } }
+
+  /* Profile views badge */
+  .views { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; padding: 8px 16px; border-radius: 999px;
+    background: color-mix(in srgb, var(--card) 75%, transparent); border: 1px solid var(--border);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--muted); font-size: .92rem; }
+  .views[hidden] { display: none; }
+  .views b { color: var(--text); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  .owner-tag { font-size: .8rem; opacity: .75; }
+  .btn.wa { background: #25d366; border-color: #25d366; color: #0b1220; }
+  .btn.wa svg { width: 18px; height: 18px; }
+  .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.6); animation: live 1.8s ease-out infinite; }
+  @keyframes live { 70% { box-shadow: 0 0 0 9px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+
+  /* Warrior mode: gold/red aura */
+  [data-persona="guerrero"] { --accent: #fbbf24; --accent-2: #ef4444; }
+  [data-persona="guerrero"][data-theme="light"] { --accent: #b45309; --accent-2: #b91c1c; }
+  .orb { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: -1px;
+    background: radial-gradient(circle, #e0f7ff 0 25%, var(--accent) 45%, transparent 70%);
+    box-shadow: 0 0 10px var(--accent), 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .tour.speaking .orb { animation: orb 1.1s ease-in-out infinite; }
+  @keyframes orb { 50% { box-shadow: 0 0 18px var(--accent), 0 0 0 5px color-mix(in srgb, var(--accent) 20%, transparent); } }
+
+  /* Project filters */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 26px; }
+  .filter { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 6px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: .85rem; }
+  .filter:hover { border-color: var(--accent); }
+  .filter.active { background: var(--accent); border-color: var(--accent); color: #0b1220; }
+  [data-theme="light"] .filter.active { color: #fff; }
+  .project.out { display: none; }
+  .project.pop { animation: pop .35s ease; }
+  @keyframes pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+
+  /* Terminal */
+  .term .term-body { min-height: 260px; max-height: 380px; overflow-y: auto; padding-bottom: 6px; }
+  .term-line { display: flex; gap: 10px; align-items: center; padding: 0 18px 16px; font: 14.5px ui-monospace, "Cascadia Code", Consolas, monospace; }
+  .term-line .prompt { color: #4ade80; white-space: nowrap; }
+  .term-line input { flex: 1; background: transparent; border: 0; outline: 0; color: #e6edf7; font: inherit; caret-color: #38bdf8; min-width: 0; }
+  .term-line input::placeholder { color: #4b5a75; }
+  .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .quick .filter { font-family: ui-monospace, Consolas, monospace; font-size: .8rem; }
+  @media (max-width: 760px) { .term-line .prompt { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="bg-fx" aria-hidden="true">
+  <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
+  <div class="grid-bg"></div>
+  <canvas id="net"></canvas>
+  <div class="watermark">&lt;/EV&gt;</div>
+</div>
+
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Intro">
+  <div class="intro-box">
+    <div class="term-win">
+      <div class="term-bar"><i></i><i></i><i></i><span>edgar@portfolio: ~</span></div>
+      <div id="introText" class="term-body" aria-live="polite"></div>
+    </div>
+    <div class="intro-actions" id="introActions">
+      <button class="btn primary" id="startTour"></button>
+      <button class="btn" id="skipIntro"></button>
+    </div>
+    <div class="intro-hint" id="introHint"></div>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">Edgar<span>.</span>Velasco</a>
+    <div class="links">
+      <a href="#experience"><span data-lang="es">Experiencia</span><span data-lang="en">Experience</span></a>
+      <a href="#skills"><span data-lang="es">Habilidades</span><span data-lang="en">Skills</span></a>
+      <a href="#rumi">Rumi</a>
+      <a href="#projects"><span data-lang="es">Proyectos</span><span data-lang="en">Projects</span></a>
+      <a href="#education"><span data-lang="es">Formación</span><span data-lang="en">Education</span></a>
+      <a href="#contact"><span data-lang="es">Contacto</span><span data-lang="en">Contact</span></a>
+    </div>
+    <div class="controls">
+      <button class="btn-icon" id="tourBtn" aria-label="Recorrido guiado / Guided tour">▶ Tour</button>
+      <button class="btn-icon" id="soundBtn" aria-label="Sonido / Sound">🔇</button>      <button class="btn-icon" id="langBtn" aria-label="Cambiar idioma / Change language">EN</button>
+      <button class="btn-icon" id="themeBtn" aria-label="Cambiar tema / Toggle theme">☀️</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow"><span data-lang="es">Disponible · Remoto</span><span data-lang="en">Available · Remote</span></div>
+    <h1>Edgar David Velasco Pinzón</h1>
+    <div class="role"><b>Senior Backend Engineer</b> · Java · Spring Boot · <span data-lang="es">Microservicios</span><span data-lang="en">Microservices</span> · AWS / Azure</div>
+    <div class="typer" aria-hidden="true"><span id="typer"></span><span class="caret">▌</span></div>
+    <p class="lead" data-lang="es">
+      Ingeniero Telemático con más de 12 años desarrollando software para salud, telecomunicaciones, seguros, banca y gobierno.
+      Diseño microservicios con arquitectura hexagonal, mensajería con Kafka y SQS, y despliegues en la nube con Docker, Kubernetes y CI/CD.
+    </p>
+    <p class="lead" data-lang="en">
+      Telematics Engineer with 12+ years building software for healthcare, telecom, insurance, banking and government.
+      I design microservices with hexagonal architecture, messaging with Kafka and SQS, and cloud deployments with Docker, Kubernetes and CI/CD.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#contact"><span data-lang="es">Contáctame</span><span data-lang="en">Get in touch</span> →</a>
+      <button class="btn" id="heroTour" type="button">🎧 <span data-lang="es">Recorrido guiado</span><span data-lang="en">Guided tour</span></button>
+      <a class="btn" href="https://github.com/sotico91" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/edgar-david-velasco-pinzon-5a85a579" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>12+</b><span data-lang="es">años de experiencia</span><span data-lang="en">years of experience</span></div>
+      <div class="stat"><b>10+</b><span data-lang="es">años en backend Java</span><span data-lang="en">years in Java backend</span></div>
+      <div class="stat"><b>~3</b><span data-lang="es">años remoto para España</span><span data-lang="en">years remote for Spain</span></div>
+      <div class="stat"><b>5</b><span data-lang="es">sectores</span><span data-lang="en">industries</span></div>
+    </div>
+    <div class="views" id="views" hidden aria-live="polite">
+      <span class="live-dot" aria-hidden="true"></span>
+      <b id="viewsCount">0</b>
+      <span data-lang="es">visitas al perfil</span><span data-lang="en">profile views</span>
+    </div>
+  </div>
+</header>
+
+<section id="experience">
+  <div class="wrap">
+    <h2><span data-lang="es">Experiencia</span><span data-lang="en">Experience</span></h2>
+    <p class="sub"><span data-lang="es">Trayectoria profesional, de la más reciente a la más antigua.</span><span data-lang="en">Career history, most recent first.</span></p>
+
+    <div class="timeline">
+      <div class="job">
+        <div class="job-head">
+          <h3><span data-lang="es">Analista Desarrollador Senior / Senior Backend Engineer</span><span data-lang="en">Senior Developer Analyst / Senior Backend Engineer</span></h3>
+          <span class="when">2024/01 – 2026/11</span>
+        </div>
+        <div class="org">Inetum Colombia — <span data-lang="es">Offshore, proyectos para España · Remoto</span><span data-lang="en">Offshore, projects for Spain · Remote</span></div>
+
+        <div class="client">Servicio Cántabro de Salud — SCS Visados <span>(2025/06 – 2026/11)</span></div>
+        <ul data-lang="es">
+          <li>Desarrollo evolutivo con Spring Boot bajo arquitectura hexagonal: capas de dominio, aplicación e infraestructura desacopladas.</li>
+          <li>Análisis funcional y técnico; gestión de entornos en Azure y despliegue en Tomcat.</li>
+        </ul>
+        <ul data-lang="en">
+          <li>Feature development with Spring Boot and hexagonal architecture: decoupled domain, application and infrastructure layers.</li>
+          <li>Functional and technical analysis; Azure environment management and Tomcat deployments.</li>
+        </ul>
+
+        <div class="client">APDI — Comunidad de Madrid <span>(2024/07 – 2025/06)</span></div>
+        <ul data-lang="es">
+          <li>Evolución de una aplicación Java + ZKOSS para procesos de negocio críticos; soporte avanzado en producción.</li>
+          <li>Despliegue y gestión de artefactos en AWS; Scrum con equipos en España.</li>
+        </ul>
+        <ul data-lang="en">
+          <li>Evolved a Java + ZKOSS application for business-critical processes; advanced production support.</li>
+          <li>Artifact deployment and management on AWS; Scrum with teams in Spain.</li>
+        </ul>
+
+        <div class="client">Telco Sevilla <span>(2024/01 – 2024/04)</span></div>
+        <ul data-lang="es">
+          <li>Microservicios en Java 8 y 17 con Spring Boot; pipelines CI/CD en Jenkins (XP).</li>
+          <li>Corrección de vulnerabilidades con SonarLint y paso a calidad con Clarive.</li>
+        </ul>
+        <ul data-lang="en">
+          <li>Java 8 and 17 microservices with Spring Boot; CI/CD pipelines in Jenkins (XP).</li>
+          <li>Fixed vulnerabilities with SonarLint and promoted artifacts to QA with Clarive.</li>
+        </ul>
+        <div class="chips"><span class="chip">Java 17</span><span class="chip">Spring Boot</span><span class="chip">Hexagonal</span><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Jenkins</span><span class="chip">ZKOSS</span></div>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <h3><span data-lang="es">Analista Desarrollador Senior</span><span data-lang="en">Senior Developer Analyst</span></h3>
+          <span class="when">2022/08 – 2023/12</span>
+        </div>
+        <div class="org">Michael Page Consulting — <span data-lang="es">Cliente: Liberty Latam · Remoto</span><span data-lang="en">Client: Liberty Latam · Remote</span></div>
+        <ul data-lang="es">
+          <li>Migración y modernización de aplicaciones Java de JDK 1.6 a 1.8 bajo el marco de gobernabilidad del cliente.</li>
+          <li>Análisis de código legado, dependencias obsoletas y validación funcional post-migración.</li>
+        </ul>
+        <ul data-lang="en">
+          <li>Migrated and modernized Java applications from JDK 1.6 to 1.8 under the client's technology governance.</li>
+          <li>Legacy code analysis, outdated dependencies and post-migration functional validation.</li>
+        </ul>
+        <div class="chips"><span class="chip">Java 6/8</span><span class="chip"><span data-lang="es">Modernización</span><span data-lang="en">Modernization</span></span><span class="chip">Scrum</span></div>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <h3><span data-lang="es">Desarrollador Senior (Java)</span><span data-lang="en">Senior Java Developer</span></h3>
+          <span class="when">2020/01 – 2022/08</span>
+        </div>
+        <div class="org">IT Soluciones Tecnológicas</div>
+        <ul data-lang="es">
+          <li>Diseñé un generador de código para servicios REST en Java que estandarizó y aceleró la creación de APIs.</li>
+          <li>Remediación de vulnerabilidades; despliegues en WebLogic, Tomcat y WildFly.</li>
+        </ul>
+        <ul data-lang="en">
+          <li>Designed a Java REST service code generator that standardized and sped up API creation.</li>
+          <li>Security remediation; deployments on WebLogic, Tomcat and WildFly.</li>
+        </ul>
+        <div class="chips"><span class="chip">REST APIs</span><span class="chip">WebLogic</span><span class="chip">WildFly</span><span class="chip"><span data-lang="es">Seguridad</span><span data-lang="en">Security</span></span></div>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <h3><span data-lang="es">Analista Funcional Senior</span><span data-lang="en">Senior Functional Analyst</span></h3>
+          <span class="when">2018/07 – 2020/01</span>
+        </div>
+        <div class="org">Sophos Banking Solutions — <span data-lang="es">Bolsa de Valores de Colombia</span><span data-lang="en">Colombia Stock Exchange</span></div>
+        <ul data-lang="es">
+          <li>Servicios REST y SOAP con JAX-RS, EJB y JPA integrados con PL/SQL.</li>
+          <li>Migración de lógica de negocio de PL/SQL a microservicios Java documentados con Swagger.</li>
+        </ul>
+        <ul data-lang="en">
+          <li>REST and SOAP services with JAX-RS, EJB and JPA integrated with PL/SQL.</li>
+          <li>Moved business logic from PL/SQL to Java microservices documented with Swagger.</li>
+        </ul>
+        <div class="chips"><span class="chip">JAX-RS</span><span class="chip">EJB</span><span class="chip">JPA</span><span class="chip">SOAP</span><span class="chip">PL/SQL</span></div>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <h3><span data-lang="es">Desarrollador de Software</span><span data-lang="en">Software Developer</span></h3>
+          <span class="when">2014/05 – 2018/07</span>
+        </div>
+        <div class="org">Efron Consulting — GFI Colombia · 4Sight Technologies — Mapfre USA</div>
+        <ul data-lang="es">
+          <li>Microservicios en Java 8 para soluciones ASO con contratos RAML.</li>
+          <li>Desarrollo y soporte de TRONWEB (Java + Oracle PL/SQL) para el sector seguros.</li>
+        </ul>
+        <ul data-lang="en">
+          <li>Java 8 microservices for ASO solutions with RAML contracts.</li>
+          <li>Development and support of TRONWEB (Java + Oracle PL/SQL) for the insurance sector.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <h3><span data-lang="es">Desarrollador Junior</span><span data-lang="en">Junior Developer</span></h3>
+          <span class="when">2012/10 – 2014/03</span>
+        </div>
+        <div class="org">GTS Colombia · ITC S.A.S.</div>
+        <ul data-lang="es"><li>ERP SICAPITAL con Oracle Forms/Reports y PL/SQL: nuevas funcionalidades, optimización y soporte.</li></ul>
+        <ul data-lang="en"><li>SICAPITAL ERP with Oracle Forms/Reports and PL/SQL: new features, optimization and support.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2><span data-lang="es">Habilidades técnicas</span><span data-lang="en">Technical skills</span></h2>
+    <p class="sub"><span data-lang="es">Las herramientas con las que trabajo a diario.</span><span data-lang="en">The tools I work with every day.</span></p>
+    <div class="grid">
+      <div class="card"><div class="icon">☕</div><h3><span data-lang="es">Lenguajes y frameworks</span><span data-lang="en">Languages & frameworks</span></h3>
+        <div class="chips"><span class="chip">Java 8/11/17</span><span class="chip">Spring Boot</span><span class="chip">Spring Cloud</span><span class="chip">JPA</span><span class="chip">JAX-RS</span><span class="chip">EJB</span><span class="chip">PL/SQL</span><span class="chip">TypeScript</span></div></div>
+      <div class="card"><div class="icon">🧩</div><h3><span data-lang="es">Arquitectura y APIs</span><span data-lang="en">Architecture & APIs</span></h3>
+        <div class="chips"><span class="chip"><span data-lang="es">Microservicios</span><span data-lang="en">Microservices</span></span><span class="chip"><span data-lang="es">Arquitectura hexagonal</span><span data-lang="en">Hexagonal architecture</span></span><span class="chip">REST</span><span class="chip">SOAP</span><span class="chip">OpenAPI / Swagger</span><span class="chip">RAML</span><span class="chip">Kafka</span><span class="chip">AWS SQS</span></div></div>
+      <div class="card"><div class="icon">☁️</div><h3><span data-lang="es">Cloud y contenedores</span><span data-lang="en">Cloud & containers</span></h3>
+        <div class="chips"><span class="chip">AWS EC2</span><span class="chip">S3</span><span class="chip">SQS</span><span class="chip">Cognito</span><span class="chip">CloudWatch</span><span class="chip">Azure</span><span class="chip">Docker</span><span class="chip">Kubernetes</span></div></div>
+      <div class="card"><div class="icon">⚙️</div><h3><span data-lang="es">DevOps y observabilidad</span><span data-lang="en">DevOps & observability</span></h3>
+        <div class="chips"><span class="chip">Jenkins</span><span class="chip">CI/CD</span><span class="chip">SonarLint</span><span class="chip">Datadog</span><span class="chip">Grafana</span><span class="chip">Git</span><span class="chip">Tomcat</span><span class="chip">WebLogic</span><span class="chip">WildFly</span></div></div>
+      <div class="card"><div class="icon">🗄️</div><h3><span data-lang="es">Bases de datos</span><span data-lang="en">Databases</span></h3>
+        <div class="chips"><span class="chip">Oracle</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">SQL Server</span><span class="chip">MongoDB</span><span class="chip">DynamoDB</span></div></div>
+      <div class="card"><div class="icon">🤝</div><h3><span data-lang="es">Metodologías</span><span data-lang="en">Ways of working</span></h3>
+        <div class="chips"><span class="chip">Scrum</span><span class="chip">XP</span><span class="chip">Kanban</span><span class="chip">Jira</span><span class="chip"><span data-lang="es">Análisis funcional</span><span data-lang="en">Functional analysis</span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="rumi">
+  <div class="wrap rumi-grid">
+    <div class="rumi-copy">
+      <span class="tag-pill"><span data-lang="es">App publicada · iOS y Android</span><span data-lang="en">Published app · iOS & Android</span></span>
+      <h2 class="rumi-title"><img src="rumi/icon.png" alt="" width="44" height="44"> Rumi</h2>
+      <p class="sub" data-lang="es">Mi app de finanzas personales: registra gastos en segundos, pon límites, ahorra con metas y pregúntale a Rumi si te alcanza. Sin crear cuenta y sin conectar el banco.</p>
+      <p class="sub" data-lang="en">My personal finance app: log spending in seconds, set limits, save with goals and ask Rumi whether you can afford it. No account, no bank connection.</p>
+      <ul class="rumi-features">
+        <li data-lang="es">⚡ Registro en un toque o por voz: “almuerzo 12 mil ayer”</li>
+        <li data-lang="en">⚡ One-tap or voice logging: “lunch twelve fifty yesterday”</li>
+        <li data-lang="es">🎯 Límites mensuales, metas de ahorro y recordatorios de pagos</li>
+        <li data-lang="en">🎯 Monthly limits, savings goals and payment reminders</li>
+        <li data-lang="es">💬 “Pregúntale a Rumi”: ¿cuánto gasté en domicilios este mes?</li>
+        <li data-lang="en">💬 “Ask Rumi”: how much did I spend on delivery this month?</li>
+        <li data-lang="es">🔒 Datos en el dispositivo, bilingüe, con modo privacidad</li>
+        <li data-lang="en">🔒 On-device data, bilingual, with privacy mode</li>
+      </ul>
+      <div class="chips"><span class="chip">TypeScript</span><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">Expo Router</span><span class="chip">Reanimated</span><span class="chip">i18n</span></div>
+      <div class="cta">
+        <a class="btn store" href="https://apps.apple.com/app/id6834433231" target="_blank" rel="noopener">⬇ App Store</a>
+        <a class="btn store" href="https://play.google.com/store/apps/details?id=com.sotico91.rumiapp" target="_blank" rel="noopener">▶ Google Play</a>
+        <button class="btn primary" id="rumiLiveBtn" type="button" hidden>📱 <span data-lang="es">Probar en vivo</span><span data-lang="en">Try it live</span></button>
+        <a class="btn" href="https://github.com/sotico91/RumiApp" target="_blank" rel="noopener"><span data-lang="es">Código</span><span data-lang="en">Code</span></a>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone" id="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen" id="phoneScreen">
+          <img src="rumi/1-inicio.jpg" alt="Rumi: inicio" class="shot on" loading="lazy">
+          <img src="rumi/2-agregar.jpg" alt="Rumi: agregar gasto" class="shot" loading="lazy">
+          <img src="rumi/3-plan.jpg" alt="Rumi: plan y límites" class="shot" loading="lazy">
+          <img src="rumi/4-pregunta.jpg" alt="Rumi: pregúntale a Rumi" class="shot" loading="lazy">
+          <img src="rumi/5-patrimonio.jpg" alt="Rumi: patrimonio" class="shot" loading="lazy">
+          <img src="rumi/6-actividad.jpg" alt="Rumi: actividad" class="shot" loading="lazy">
+        </div>
+      </div>
+      <div class="phone-dots" id="phoneDots" role="tablist" aria-label="Capturas / Screenshots"></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2><span data-lang="es">Proyectos</span><span data-lang="en">Projects</span></h2>
+    <p class="sub"><span data-lang="es">Proyectos personales y pruebas técnicas publicadas en GitHub.</span><span data-lang="en">Personal projects and technical assessments on GitHub.</span></p>
+    <div class="filters" id="filters" role="toolbar" aria-label="Filtrar / Filter"></div>
+    <div class="grid">
+      <a class="card project featured" href="#rumi" style="color:inherit;text-decoration:none">
+        <span class="tag"><span data-lang="es">Destacado · App móvil</span><span data-lang="en">Featured · Mobile app</span></span>
+        <h3>Rumi — <span data-lang="es">finanzas personales</span><span data-lang="en">personal finance</span></h3>
+        <p data-lang="es">App para iPhone y Android que registra ingresos y gastos, controla los "gastos hormiga", maneja presupuestos, deudas y recordatorios locales, e incluye un asistente que responde preguntas como "¿cuánto gasté en domicilios este mes?". Bilingüe, con datos en el dispositivo.</p>
+        <p data-lang="en">iPhone and Android app to log income and expenses, track small everyday spends, manage budgets, debts and local reminders, with an assistant that answers questions like "How much did I spend on delivery this month?". Bilingual, with on-device data.</p>
+        <div class="chips"><span class="chip">TypeScript</span><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">i18n</span></div>
+        <span class="repo"><span data-lang="es">Ver la app en acción ↑</span><span data-lang="en">See the app in action ↑</span></span>
+      </a>
+
+      <a class="card project" href="https://github.com/sotico91/libraryApi" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+        <span class="tag">API REST</span>
+        <h3>Library API</h3>
+        <p data-lang="es">API de gestión de bibliotecas con Spring Boot 3, documentada con Swagger y Scalar, configurada por variables de entorno y desplegada con Docker en Render.</p>
+        <p data-lang="en">Library management API on Spring Boot 3, documented with Swagger and Scalar, configured through environment variables and deployed with Docker on Render.</p>
+        <div class="chips"><span class="chip">Java 17</span><span class="chip">Spring Boot 3</span><span class="chip">MySQL</span><span class="chip">Docker</span></div>
+        <span class="repo">libraryApi →</span>
+      </a>
+
+      <a class="card project" href="https://github.com/sotico91/BankInc" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+        <span class="tag">Fintech</span>
+        <h3>BankInc API</h3>
+        <p data-lang="es">API bancaria con Spring Boot, JPA y OpenAPI, empaquetada en Docker y con pruebas automatizadas.</p>
+        <p data-lang="en">Banking API with Spring Boot, JPA and OpenAPI, packaged with Docker and covered by automated tests.</p>
+        <div class="chips"><span class="chip">Java 17</span><span class="chip">Spring Data JPA</span><span class="chip">OpenAPI</span><span class="chip">Docker</span></div>
+        <span class="repo">BankInc →</span>
+      </a>
+
+      <a class="card project" href="https://github.com/sotico91/BankApplicationDevsuLLC" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+        <span class="tag">Fintech</span>
+        <h3>Bank Application</h3>
+        <p data-lang="es">Aplicación bancaria backend en Java desarrollada como prueba técnica.</p>
+        <p data-lang="en">Java banking backend built as a technical assessment.</p>
+        <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span></div>
+        <span class="repo">BankApplicationDevsuLLC →</span>
+      </a>
+
+      <a class="card project" href="https://github.com/sotico91/apacheKafkaSpringBoot" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+        <span class="tag"><span data-lang="es">Mensajería</span><span data-lang="en">Messaging</span></span>
+        <h3>Kafka + Spring Boot</h3>
+        <p data-lang="es">Productor y consumidor de eventos con Apache Kafka y Spring Boot, levantados con Docker.</p>
+        <p data-lang="en">Event producer and consumer with Apache Kafka and Spring Boot, run with Docker.</p>
+        <div class="chips"><span class="chip">Kafka</span><span class="chip">Spring Boot</span><span class="chip">Docker</span></div>
+        <span class="repo">apacheKafkaSpringBoot →</span>
+      </a>
+
+      <a class="card project" href="https://github.com/sotico91/PlutonMicroservices" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+        <span class="tag"><span data-lang="es">Microservicios</span><span data-lang="en">Microservices</span></span>
+        <h3>Pluton Microservices</h3>
+        <p data-lang="es">Microservicios en .NET (autenticación, personas, cotizaciones y recetas) con colección de Postman y reporte de cobertura de pruebas.</p>
+        <p data-lang="en">.NET microservices (auth, people, quotes and recipes) with a Postman collection and a test coverage report.</p>
+        <div class="chips"><span class="chip">C#</span><span class="chip">ASP.NET</span><span class="chip">SQL</span></div>
+        <span class="repo">PlutonMicroservices →</span>
+      </a>
+
+      <a class="card project" href="https://github.com/sotico91/ThalesApp" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+        <span class="tag">Full stack</span>
+        <h3>Thales App</h3>
+        <p data-lang="es">Backend en Spring Boot con documentación OpenAPI y frontend en Angular (<span style="color:var(--accent)">ThalesAppFE</span>).</p>
+        <p data-lang="en">Spring Boot backend with OpenAPI docs and an Angular frontend (<span style="color:var(--accent)">ThalesAppFE</span>).</p>
+        <div class="chips"><span class="chip">Java 17</span><span class="chip">Spring Boot</span><span class="chip">Angular</span></div>
+        <span class="repo">ThalesApp →</span>
+      </a>
+
+      <a class="card project" href="https://github.com/sotico91/SpringBootBBVA" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+        <span class="tag">API REST</span>
+        <h3>Users API</h3>
+        <p data-lang="es">API REST para gestión de usuarios con Spring Boot, base de datos H2 y Swagger UI.</p>
+        <p data-lang="en">REST API for user management with Spring Boot, an H2 database and Swagger UI.</p>
+        <div class="chips"><span class="chip">Java 17</span><span class="chip">Spring Boot</span><span class="chip">H2</span><span class="chip">Swagger</span></div>
+        <span class="repo">SpringBootBBVA →</span>
+      </a>
+
+      <a class="card project" href="https://github.com/sotico91/PeriploSoft" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+        <span class="tag">API REST</span>
+        <h3>PeriploSoft</h3>
+        <p data-lang="es">Servicio REST con Spring Boot 3 documentado con Swagger (springdoc).</p>
+        <p data-lang="en">REST service on Spring Boot 3 documented with Swagger (springdoc).</p>
+        <div class="chips"><span class="chip">Java 17</span><span class="chip">Spring Boot 3</span><span class="chip">OpenAPI</span></div>
+        <span class="repo">PeriploSoft →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2><span data-lang="es">Formación</span><span data-lang="en">Education</span></h2>
+    <p class="sub">Universidad Distrital Francisco José de Caldas · Bogotá</p>
+    <div class="two-col">
+      <div>
+        <h3><span data-lang="es">Títulos</span><span data-lang="en">Degrees</span></h3>
+        <div class="edu-item"><div><span data-lang="es">Especialista en Proyectos Informáticos</span><span data-lang="en">Specialization in IT Projects</span></div><span>2019</span></div>
+        <div class="edu-item"><div><span data-lang="es">Ingeniero Telemático</span><span data-lang="en">B.Eng. Telematics Engineering</span></div><span>2017</span></div>
+        <div class="edu-item"><div><span data-lang="es">Tecnólogo en Sistematización de Datos</span><span data-lang="en">Data Systems Technologist</span></div><span>2014</span></div>
+        <h3 style="margin-top:28px"><span data-lang="es">Idiomas</span><span data-lang="en">Languages</span></h3>
+        <div class="edu-item"><div><span data-lang="es">Español</span><span data-lang="en">Spanish</span></div><span><span data-lang="es">Nativo</span><span data-lang="en">Native</span></span></div>
+        <div class="edu-item"><div><span data-lang="es">Inglés</span><span data-lang="en">English</span></div><span><span data-lang="es">Técnico (lectura de documentación)</span><span data-lang="en">Technical (documentation reading)</span></span></div>
+      </div>
+      <div>
+        <h3><span data-lang="es">Cursos</span><span data-lang="en">Courses</span></h3>
+        <ul class="courses">
+          <li><span data-lang="es">Microservicios con Spring Boot, Docker, OpenAPI y Swagger</span><span data-lang="en">Microservices with Spring Boot, Docker, OpenAPI and Swagger</span> — Udemy (2022)</li>
+          <li><span data-lang="es">Microservicios con Spring Cloud y Angular 11</span><span data-lang="en">Microservices with Spring Cloud and Angular 11</span> — Udemy (2021)</li>
+          <li><span data-lang="es">Kubernetes de principiante a experto</span><span data-lang="en">Kubernetes from beginner to expert</span> — Udemy (2021)</li>
+          <li>Cloud Computing Basic Level — Bogotá Aprende TIC (2018)</li>
+          <li><span data-lang="es">Desarrollo de Apps Móviles</span><span data-lang="en">Mobile App Development</span> — Google Actívate / U. Complutense de Madrid (2017)</li>
+          <li><span data-lang="es">Ponente VII CICOM: sistema telemático de información vehicular</span><span data-lang="en">Speaker at VII CICOM: telematics system for vehicle information</span> (2017)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="terminal">
+  <div class="wrap">
+    <h2><span data-lang="es">Terminal interactiva</span><span data-lang="en">Interactive terminal</span></h2>
+    <p class="sub"><span data-lang="es">¿Eres desarrollador? Explora el perfil escribiendo comandos. Empieza con <code>help</code>.</span><span data-lang="en">Are you a developer? Explore the profile with commands. Start with <code>help</code>.</span></p>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>edgar@portfolio: ~ — bash</span></div>
+      <div class="term-body" id="termOut" aria-live="polite"></div>
+      <form class="term-line" id="termForm" autocomplete="off">
+        <span class="prompt">edgar@portfolio:~$</span>
+        <input id="termIn" spellcheck="false" autocapitalize="off" aria-label="Terminal">
+      </form>
+    </div>
+    <div class="quick" id="quick">
+      <button class="filter" data-cmd="help">help</button>
+      <button class="filter" data-cmd="whoami">whoami</button>
+      <button class="filter" data-cmd="skills">skills</button>
+      <button class="filter" data-cmd="projects">projects</button>
+      <button class="filter" data-cmd="experience">experience</button>
+      <button class="filter" data-cmd="contact">contact</button>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2><span data-lang="es">¿Trabajamos juntos?</span><span data-lang="en">Let's work together</span></h2>
+    <p class="sub"><span data-lang="es">Disponible para proyectos remotos, como empleado o freelance.</span><span data-lang="en">Available for remote work, full-time or freelance.</span></p>
+    <div class="cta">
+      <a class="btn wa" id="waChat" href="https://wa.me/573208696139" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        <span data-lang="es">Escríbeme por WhatsApp</span><span data-lang="en">Message me on WhatsApp</span>
+      </a>
+      <a class="btn primary" href="mailto:edavidvelascop@gmail.com">✉️ edavidvelascop@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/edgar-david-velasco-pinzon-5a85a579" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/sotico91" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn wa" id="waShare" href="https://wa.me/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        <span data-lang="es">Compartir por WhatsApp</span><span data-lang="en">Share on WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="year"></span> Edgar David Velasco Pinzón · Bogotá, Colombia</footer>
+
+<div class="tour" id="tour" hidden role="dialog" aria-live="polite" aria-label="Tour">
+  <div class="tour-head">
+    <span class="tour-step"><span class="orb" aria-hidden="true"></span><span id="tourStep"></span><span class="eq" aria-hidden="true"><b></b><b></b><b></b></span></span>
+    <button class="btn-icon" id="tourClose" aria-label="Cerrar / Close">✕</button>
+  </div>
+  <p id="tourText"></p>
+  <div class="tour-bar"><div id="tourProgress"></div></div>
+  <div class="tour-actions">
+    <button class="btn-icon" id="tourPrev" aria-label="Anterior / Previous">←</button>
+    <button class="btn-icon" id="tourVoice" aria-label="Voz / Voice">🔊</button>
+    <button class="btn-icon" id="tourNext"></button>
+  </div>
+</div>
+
+<!-- VELA voice lines: single source for subtitles and for audio generation (audio/<group>-<lang>-<n>.mp3) -->
+<script id="voice-data" type="application/json">
+{
+  "voices": { "es": "es-CO-GonzaloNeural", "en": "en-GB-RyanNeural" },
+  "tour": {
+    "es": [
+      "Buenas. Soy VELA, el asistente de este portafolio. Le presento a Edgar David Velasco Pinzón: ingeniero backend senior, más de doce años con Java, Spring Boot y microservicios. Yo me encargo del recorrido; él, del código.",
+      "Su trayectoria. Los últimos años, en remoto para proyectos de España: salud, telecomunicaciones y gobierno. Antes, banca, seguros y la Bolsa de Valores de Colombia. Sectores donde fallar no es una opción.",
+      "Su arsenal técnico: arquitectura hexagonal, APIs REST, mensajería con Kafka y SQS, AWS y Azure, Docker, Kubernetes y CI/CD. Una lista larga, pero bien ordenada. Como debe ser.",
+      "Proyectos en GitHub: APIs bancarias, una integración con Kafka, microservicios en punto NET y Rumi, una app de finanzas personales. Puede filtrarlos por tecnología. Yo ya los revisé, por supuesto.",
+      "Si es usted desarrollador, la terminal es toda suya. Escriba help. Prometo no juzgar sus errores de tipeo. Demasiado.",
+      "Eso es todo. Si el perfil le interesa, el contacto está justo aquí. Ha sido un placer guiarle. Edgar estará encantado de saber de usted."
+    ],
+    "en": [
+      "Good day. I'm VELA, this portfolio's assistant. Allow me to introduce Edgar David Velasco Pinzón: a senior backend engineer with over twelve years in Java, Spring Boot and microservices. I handle the tour; he handles the code.",
+      "His track record. Recent years working remotely on projects for Spain: healthcare, telecom and government. Before that, banking, insurance and the Colombia Stock Exchange. Industries where failure is not an option.",
+      "His technical arsenal: hexagonal architecture, REST APIs, messaging with Kafka and SQS, AWS and Azure, Docker, Kubernetes and CI/CD. A long list, but a tidy one. As it should be.",
+      "Projects on GitHub: banking APIs, a Kafka integration, dot NET microservices and Rumi, a personal finance app. You can filter them by technology. I've already reviewed them, naturally.",
+      "If you're a developer, the terminal is all yours. Type help. I promise not to judge your typos. Much.",
+      "That's everything. If the profile interests you, the contact details are right here. It's been a pleasure. Edgar will be delighted to hear from you."
+    ]
+  },
+  "welcome": {
+    "es": ["Sistemas en línea. Bienvenido al portafolio de Edgar David Velasco Pinzón."],
+    "en": ["Systems online. Welcome to Edgar David Velasco Pinzón's portfolio."]
+  },
+  "ack": {
+    "es": ["Enseguida.", "Por supuesto.", "Aquí lo tiene."],
+    "en": ["Right away.", "Of course.", "Here you are."]
+  },
+  "error": {
+    "es": ["Ese comando no existe. Audaz intento, eso sí.", "Interesante elección. Pruebe con help.", "No lo encuentro. Y he buscado con esmero."],
+    "en": ["That command doesn't exist. Bold attempt, though.", "An interesting choice. Try help.", "Not found. And I did look rather carefully."]
+  },
+  "hire": {
+    "es": ["Permiso concedido. Excelente decisión, si me permite decirlo."],
+    "en": ["Permission granted. An excellent decision, if I may say so."]
+  },
+  "guerrero": {
+    "voices": { "es": "es-CO-GonzaloNeural", "en": "en-US-ChristopherNeural" },
+    "prosody": { "rate": "+10%", "pitch": "-4Hz" },
+    "tour": {
+      "es": [
+        "Escucha bien, porque no lo voy a repetir. Este es Edgar David Velasco Pinzón: ingeniero backend senior, más de doce años dominando Java, Spring Boot y microservicios. Su nivel de poder supera con creces el promedio.",
+        "Su historial de batallas: proyectos remotos para España en salud, telecomunicaciones y gobierno. Antes, banca, seguros y la Bolsa de Valores de Colombia. Sistemas críticos. Ningún bug salió ileso.",
+        "Sus técnicas: arquitectura hexagonal, APIs REST, Kafka, SQS, AWS, Azure, Docker, Kubernetes y CI/CD. Entrenó cada una hasta dominarla. ¿Esperabas menos?",
+        "Sus proyectos en GitHub: APIs bancarias, Kafka, microservicios en punto NET y Rumi, una app de finanzas. Fíltralos por tecnología, si es que puedes seguirle el ritmo.",
+        "¿Te crees desarrollador? Demuéstralo en la terminal. Escribe help, y no me hagas perder el tiempo.",
+        "Ya lo viste. Si tienes un proyecto digno de su nivel, contáctalo. Pero no tardes: los grandes guerreros no esperan para siempre."
+      ],
+      "en": [
+        "Listen closely, because I won't repeat myself. This is Edgar David Velasco Pinzón: a senior backend engineer with over twelve years mastering Java, Spring Boot and microservices. His power level is far above average.",
+        "His battle record: remote projects for Spain in healthcare, telecom and government. Before that, banking, insurance and the Colombia Stock Exchange. Critical systems. No bug walked away unharmed.",
+        "His techniques: hexagonal architecture, REST APIs, Kafka, SQS, AWS, Azure, Docker, Kubernetes and CI/CD. He trained each one until he mastered it. Did you expect anything less?",
+        "His projects on GitHub: banking APIs, Kafka, dot NET microservices and Rumi, a finance app. Filter them by technology, if you can keep up.",
+        "You think you're a developer? Prove it in the terminal. Type help, and don't waste my time.",
+        "You've seen enough. If you have a project worthy of his level, reach out. But don't take too long. Great warriors don't wait forever."
+      ]
+    },
+    "welcome": {
+      "es": ["Así que llegaste hasta aquí. Bienvenido al portafolio de Edgar David Velasco Pinzón. Intenta estar a la altura."],
+      "en": ["So, you made it this far. Welcome to Edgar David Velasco Pinzón's portfolio. Try to keep up."]
+    },
+    "ack": {
+      "es": ["Hmph. Como quieras.", "Ahí lo tienes.", "Hecho. Ni lo sentí."],
+      "en": ["Hmph. As you wish.", "There you go.", "Done. Didn't even break a sweat."]
+    },
+    "error": {
+      "es": ["¡Insecto! Ese comando ni siquiera existe.", "¿Eso es todo lo que tienes? Escribe help.", "Patético. Inténtalo otra vez, insecto."],
+      "en": ["Insect! That command doesn't even exist.", "Is that all you've got? Type help.", "Pathetic. Try again, insect."]
+    },
+    "hire": {
+      "es": ["Por fin una decisión digna. Nadie toca este perfil, salvo quien sepa valorarlo."],
+      "en": ["Finally, a worthy decision. No one touches this profile, except those who know its worth."]
+    }
+  }
+}
+</script>
+
+<script>
+const root = document.documentElement;
+const $ = s => document.querySelector(s);
+const $$ = (s, ctx = document) => Array.from(ctx.querySelectorAll(s));
+const L = () => (root.getAttribute('lang') === 'en' ? 'en' : 'es');
+const T = (es, en) => (L() === 'es' ? es : en);
+const txt = el => (el ? el.innerText.replace(/\s+/g, ' ').trim() : '');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EMAIL = 'edavidvelascop@gmail.com';
+const LINKEDIN = 'https://www.linkedin.com/in/edgar-david-velasco-pinzon-5a85a579';
+const GITHUB = 'https://github.com/sotico91';
+
+const langBtn = $('#langBtn'), themeBtn = $('#themeBtn'), soundBtn = $('#soundBtn');
+
+/* ---------------- Sound (Web Audio, no files) ---------------- */
+let soundOn = localStorage.getItem('sound') === 'on';
+let actx = null;
+function blip(freq = 620, dur = 0.07, type = 'sine', vol = 0.035) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  } catch (e) { /* audio not available */ }
+}
+// Sci-fi HUD activation: rising sweep + two confirmation pings
+function hud() {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain(), f = actx.createBiquadFilter();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(180, t);
+    o.frequency.exponentialRampToValueAtTime(1400, t + 0.35);
+    f.type = 'lowpass'; f.frequency.value = 2200;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.03, t + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+    o.connect(f); f.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t + 0.42);
+  } catch (e) {}
+  setTimeout(() => blip(1760, 0.06, 'sine', 0.03), 380);
+  setTimeout(() => blip(2350, 0.08, 'sine', 0.025), 470);
+}
+function chord() { [523, 659, 784].forEach((f, i) => setTimeout(() => blip(f, 0.2, 'triangle', 0.03), i * 90)); }
+function setSound(on) {
+  soundOn = on;
+  localStorage.setItem('sound', on ? 'on' : 'off');
+  soundBtn.textContent = on ? '🔊' : '🔇';
+  soundBtn.setAttribute('aria-pressed', String(on));
+  $('#tourVoice').textContent = on ? '🔊' : '🔇';
+  if (!on) stopVoice();
+}
+soundBtn.addEventListener('click', () => { setSound(!soundOn); blip(880, 0.08); if (soundOn) { hud(); setTimeout(() => sayLine('welcome'), 450); } });
+document.addEventListener('click', e => {
+  if (e.target.closest('a, .btn, .filter, .btn-icon') && !e.target.closest('#soundBtn')) blip(560, 0.05, 'sine', 0.025);
+});
+
+/* ---------------- Voice (Web Speech API) ---------------- */
+let voices = [];
+function loadVoices() { voices = 'speechSynthesis' in window ? speechSynthesis.getVoices() : []; }
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function speak(text, done) {
+  if (!soundOn || !('speechSynthesis' in window)) { done && done(false); return; }
+  speechSynthesis.cancel();
+  const lang = L(), u = new SpeechSynthesisUtterance(text);
+  u.lang = lang === 'es' ? 'es-ES' : 'en-US';
+  // "Hero AI assistant" style: prefer a deep male voice, natural/neural first
+  const cands = voices.filter(v => v.lang.toLowerCase().startsWith(lang));
+  const male = /guy|andrew|brian|christopher|eric|davis|roger|ryan|thomas|alvaro|jorge|pablo|raul|gonzalo|dario|tomas|male|hombre/i;
+  const natural = /natural|online|neural/i;
+  const v = cands.find(v => male.test(v.name) && natural.test(v.name))
+         || cands.find(v => natural.test(v.name))
+         || cands.find(v => /google/i.test(v.name))
+         || cands.find(v => male.test(v.name))
+         || cands[0];
+  if (v) u.voice = v;
+  // Natural neural voices sound human at default pitch; lowering it makes them robotic
+  u.pitch = 0.95;
+  u.rate = 0.98;
+  u.onend = () => done && done(true);
+  u.onerror = () => done && done(false);
+  speechSynthesis.speak(u);
+}
+
+/* Pre-recorded neural voice (audio/tour-<lang>-<n>.mp3); browser voice is the fallback */
+const narrator = new Audio();
+narrator.preload = 'auto';
+const fx = new Audio();
+function stopVoice() {
+  narrator.onended = narrator.onerror = null;
+  narrator.pause();
+  fx.pause();
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+function speakStep(n, text, done) {
+  stopVoice();
+  if (!soundOn) { done(false); return; }
+  let settled = false;
+  const finish = ok => { if (!settled) { settled = true; done(ok); } };
+  const fallback = () => { if (!settled) { narrator.onended = narrator.onerror = null; speak(text, finish); } };
+  narrator.src = `audio/${audioPrefix()}tour-${L()}-${n}.mp3`;
+  narrator.onended = () => finish(true);
+  narrator.onerror = fallback;
+  narrator.play().catch(fallback);
+}
+
+// VELA reacts to events (welcome, ack, error, hire). Silent while the tour is narrating.
+// Persona: formal VELA (default) or "guerrero" (proud warrior attitude). Same voices, different lines and prosody.
+const VOICE = JSON.parse(document.getElementById('voice-data').textContent);
+let persona = localStorage.getItem('persona') === 'guerrero' ? 'guerrero' : 'vela';
+const voiceLines = () => (persona === 'guerrero' ? VOICE.guerrero : VOICE);
+const audioPrefix = () => (persona === 'guerrero' ? 'g-' : '');
+function setPersona(p, announce) {
+  persona = p;
+  localStorage.setItem('persona', p);
+  root.setAttribute('data-persona', p);
+  if (!announce) return;
+  hud();
+  if (tourIdx >= 0) showStep();
+  else setTimeout(() => sayLine('welcome'), 450);
+}
+
+function sayLine(group) {
+  if (!soundOn || tourIdx >= 0) return;
+  const lines = voiceLines()[group][L()];
+  const i = Math.floor(Math.random() * lines.length);
+  fx.pause();
+  fx.src = `audio/${audioPrefix()}${group}-${L()}-${i + 1}.mp3`;
+  fx.play().catch(() => speak(lines[i]));
+}
+
+/* ---------------- Language & theme ---------------- */
+function applyLang(l) {
+  root.setAttribute('lang', l);
+  $$('[data-lang]').forEach(el => el.classList.toggle('on', el.getAttribute('data-lang') === l));
+  langBtn.textContent = l === 'es' ? 'EN' : 'ES';
+  localStorage.setItem('lang', l);
+  refreshDynamic();
+}
+function applyTheme(t) {
+  root.setAttribute('data-theme', t);
+  themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('theme', t);
+}
+langBtn.addEventListener('click', () => applyLang(L() === 'es' ? 'en' : 'es'));
+themeBtn.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+/* ---------------- Hero typewriter ---------------- */
+const phrases = {
+  es: ['Construyo APIs REST escalables', 'Diseño microservicios con arquitectura hexagonal', 'Integro sistemas con Kafka y SQS', 'Despliego en AWS y Azure', 'Modernizo sistemas legados'],
+  en: ['I build scalable REST APIs', 'I design microservices with hexagonal architecture', 'I integrate systems with Kafka and SQS', 'I deploy to AWS and Azure', 'I modernize legacy systems']
+};
+let typerGen = 0;
+function startTyper() {
+  const el = $('#typer');
+  const gen = ++typerGen;
+  if (reduceMotion) { el.textContent = phrases[L()][0]; return; }
+  let i = 0, j = 0, del = false;
+  const tick = () => {
+    if (gen !== typerGen) return;
+    const list = phrases[L()], p = list[i % list.length];
+    el.textContent = p.slice(0, j);
+    if (!del && j < p.length) { j++; setTimeout(tick, 45); }
+    else if (!del) { del = true; setTimeout(tick, 1800); }
+    else if (j > 0) { j--; setTimeout(tick, 22); }
+    else { del = false; i++; setTimeout(tick, 300); }
+  };
+  tick();
+}
+
+/* ---------------- Counters ---------------- */
+let counted = false;
+function countUp() {
+  if (counted) return;
+  counted = true;
+  $$('.stat b').forEach(b => {
+    const m = b.textContent.match(/^(\D*)(\d+)(.*)$/);
+    if (!m || reduceMotion) return;
+    const pre = m[1], target = +m[2], post = m[3], t0 = performance.now(), d = 1400;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3);
+      b.textContent = pre + Math.round(target * e) + post;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+/* ---------------- Profile view counter (served by the Worker at /api/views) ---------------- */
+// Owner devices don't count: open the site once with ?soyedgar on each of your devices
+// (?nosoyedgar undoes it). The flag lives in this browser's localStorage only.
+const OWNER_KEY = 'cvOwner';
+(function ownerFlag() {
+  const q = new URLSearchParams(location.search);
+  if (q.has('soyedgar')) localStorage.setItem(OWNER_KEY, '1');
+  if (q.has('nosoyedgar')) localStorage.removeItem(OWNER_KEY);
+  if (q.has('soyedgar') || q.has('nosoyedgar')) history.replaceState(null, '', location.pathname + location.hash);
+})();
+const isOwner = localStorage.getItem(OWNER_KEY) === '1';
+
+(async function viewCounter() {
+  const box = $('#views'), out = $('#viewsCount');
+  try {
+    const res = await fetch('/api/views', { method: isOwner ? 'GET' : 'POST', cache: 'no-store' });
+    if (!res.ok) return;                       // e.g. local preview without the Worker
+    const { views } = await res.json();
+    if (typeof views !== 'number') return;
+    box.hidden = false;
+    if (isOwner) {
+      const tag = document.createElement('span');
+      tag.className = 'owner-tag';
+      tag.innerHTML = '<span data-lang="es">· tus visitas no cuentan</span><span data-lang="en">· your visits don\'t count</span>';
+      box.appendChild(tag);
+      $$('[data-lang]', tag).forEach(el => el.classList.toggle('on', el.getAttribute('data-lang') === L()));
+    }
+    const fmt = n => n.toLocaleString(L() === 'es' ? 'es-CO' : 'en-US');
+    if (reduceMotion) { out.textContent = fmt(views); return; }
+    const t0 = performance.now(), d = 1200;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / d);
+      out.textContent = fmt(Math.round(views * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  } catch (e) { /* counter is optional */ }
+})();
+
+/* ---------------- Scroll reveal ---------------- */
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    io.unobserve(e.target);
+    setTimeout(() => { e.target.style.transitionDelay = ''; }, 900);
+  }), { threshold: 0.12 });
+  $$('section h2, section .sub, .job, .card, .edu-item, .term').forEach(el => {
+    el.classList.add('reveal');
+    el.style.transitionDelay = (([].indexOf.call(el.parentNode.children, el) % 4) * 70) + 'ms';
+    io.observe(el);
+  });
+}
+
+/* ---------------- Background node network (microservices map) ---------------- */
+(function nodeNetwork() {
+  const cv = document.getElementById('net'), ctx = cv.getContext('2d');
+  let w = 0, h = 0, dpr = 1, nodes = [], color = '#38bdf8', frame = 0;
+  const mouse = { x: -9999, y: -9999 };
+  const LINK = 140;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = cv.clientWidth; h = cv.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(90, Math.round(w * h / 16000));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+      r: Math.random() * 1.6 + 1
+    }));
+  }
+  function readColor() { color = getComputedStyle(root).getPropertyValue('--accent').trim() || color; }
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (const n of nodes) {
+      if (!reduceMotion) {
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > w) n.vx *= -1;
+        if (n.y < 0 || n.y > h) n.vy *= -1;
+      }
+    }
+    ctx.strokeStyle = color; ctx.fillStyle = color;
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < LINK) { ctx.globalAlpha = (1 - d / LINK) * .35; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      }
+      const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+      if (dm < LINK * 1.4) { ctx.globalAlpha = (1 - dm / (LINK * 1.4)) * .6; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+      ctx.globalAlpha = .8; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function loop() {
+    if (!document.hidden) {
+      if (frame++ % 60 === 0) readColor();
+      draw();
+    }
+    requestAnimationFrame(loop);
+  }
+  window.addEventListener('resize', resize);
+  window.addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  window.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+  resize(); readColor();
+  if (reduceMotion) { draw(); new MutationObserver(() => { readColor(); draw(); }).observe(root, { attributes: true }); }
+  else loop();
+})();
+
+/* ---------------- Rumi phone: screenshot carousel (+ live demo when available) ---------------- */
+(function rumiPhone() {
+  const screen = $('#phoneScreen'), dotsBox = $('#phoneDots');
+  const shots = $$('.shot', screen);
+  let i = 0, timer = null, live = false;
+  dotsBox.innerHTML = shots.map((s, k) => `<button role="tab" aria-label="${esc(s.alt)}"${k === 0 ? ' class="on"' : ''}></button>`).join('');
+  const dots = $$('button', dotsBox);
+  function show(k) {
+    i = (k + shots.length) % shots.length;
+    shots.forEach((s, n) => s.classList.toggle('on', n === i));
+    dots.forEach((d, n) => d.classList.toggle('on', n === i));
+  }
+  function play() { stop(); if (!reduceMotion && !live) timer = setInterval(() => show(i + 1), 2800); }
+  function stop() { clearInterval(timer); }
+  dotsBox.addEventListener('click', e => { const d = e.target.closest('button'); if (d) { show(dots.indexOf(d)); play(); } });
+  $('#phone').addEventListener('pointerenter', stop);
+  $('#phone').addEventListener('pointerleave', play);
+  // Swipe on touch screens
+  let x0 = null;
+  screen.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  screen.addEventListener('touchend', e => {
+    if (x0 === null || live) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); play(); }
+    x0 = null;
+  });
+  play();
+
+  // Scale the 390px-wide app to the phone screen, keeping the screen's height filled
+  function fitFrame() {
+    const f = screen.querySelector('iframe');
+    if (!f) return;
+    const s = screen.clientWidth / 390;
+    f.style.height = Math.ceil((screen.clientHeight - 34) / s) + 'px';
+    f.style.transform = `scale(${s})`;
+  }
+  window.addEventListener('resize', fitFrame);
+
+  // Live demo: shown only if the web build is deployed at /rumi-app/
+  const btn = $('#rumiLiveBtn');
+  fetch('/rumi-app/index.html', { method: 'HEAD', cache: 'no-store' }).then(r => { if (r.ok) btn.hidden = false; }).catch(() => {});
+  btn.addEventListener('click', () => {
+    live = !live;
+    stop();
+    const frame = screen.querySelector('iframe');
+    if (live && !frame) {
+      const f = document.createElement('iframe');
+      f.src = '/rumi-app/';
+      f.title = 'Rumi demo';
+      screen.appendChild(f);
+      fitFrame();
+    } else if (!live && frame) {
+      frame.remove();
+      play();
+    }
+    $('#phone').classList.toggle('live', live);
+    dotsBox.style.visibility = live ? 'hidden' : '';
+    btn.innerHTML = live
+      ? `🖼️ <span data-lang="es" class="${L() === 'es' ? 'on' : ''}">Ver capturas</span><span data-lang="en" class="${L() === 'en' ? 'on' : ''}">View screenshots</span>`
+      : `📱 <span data-lang="es" class="${L() === 'es' ? 'on' : ''}">Probar en vivo</span><span data-lang="en" class="${L() === 'en' ? 'on' : ''}">Try it live</span>`;
+  });
+})();
+
+/* ---------------- Card spotlight ---------------- */
+document.addEventListener('pointermove', e => {
+  const c = e.target.closest && e.target.closest('.card');
+  if (!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+});
+
+/* ---------------- Project filters ---------------- */
+const filterDefs = [
+  { k: 'all', es: 'Todos', en: 'All' },
+  { k: 'Java' }, { k: 'Spring Boot' }, { k: 'Docker' }, { k: 'Kafka' },
+  { k: 'OpenAPI', m: ['openapi', 'swagger'] }, { k: 'TypeScript' }, { k: '.NET', m: ['c#', 'asp.net'] }
+];
+let activeFilter = 'all';
+function renderFilters() {
+  $('#filters').innerHTML = filterDefs.map(f =>
+    `<button class="filter${f.k === activeFilter ? ' active' : ''}" data-k="${esc(f.k)}" aria-pressed="${f.k === activeFilter}">${esc(f.k === 'all' ? T(f.es, f.en) : f.k)}</button>`
+  ).join('');
+}
+function applyFilter(k) {
+  activeFilter = k;
+  renderFilters();
+  const def = filterDefs.find(f => f.k === k);
+  const terms = def.m || [k.toLowerCase()];
+  $$('#projects .project').forEach(p => {
+    const chips = $$('.chip', p).map(c => c.textContent.toLowerCase());
+    const show = k === 'all' || chips.some(c => terms.some(t => c.includes(t)));
+    p.classList.toggle('out', !show);
+    if (show) { p.classList.add('in'); p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); }
+  });
+}
+$('#filters').addEventListener('click', e => { const b = e.target.closest('.filter'); if (b) applyFilter(b.dataset.k); });
+
+/* ---------------- Interactive terminal ---------------- */
+const out = $('#termOut'), tin = $('#termIn');
+const hist = []; let hi = 0, okCount = 0;
+function print(html, cls) {
+  const d = document.createElement('div');
+  if (cls) d.className = cls;
+  d.innerHTML = html;
+  out.appendChild(d);
+  out.scrollTop = out.scrollHeight;
+}
+const commands = {
+  help: () => [
+    ['help', T('muestra esta ayuda', 'show this help')],
+    ['whoami', T('quién es Edgar', 'who Edgar is')],
+    ['skills', T('habilidades técnicas', 'technical skills')],
+    ['projects', T('proyectos en GitHub', 'GitHub projects')],
+    ['experience', T('trayectoria profesional', 'career history')],
+    ['contact', T('cómo contactarlo', 'how to reach him')],
+    ['views', T('visitas al perfil', 'profile views')],
+    ['share', T('compartir por WhatsApp', 'share on WhatsApp')],
+    ['tour', T('recorrido guiado por VELA', 'guided tour by VELA')],
+    ['vela', T('presenta al asistente', 'meet the assistant')],
+    ['theme', T('cambia tema claro/oscuro', 'toggle light/dark theme')],
+    ['lang', T('cambia el idioma', 'switch language')],
+    ['sound', T('activa o desactiva el sonido', 'toggle sound')],
+    ['clear', T('limpia la terminal', 'clear the terminal')]
+  ].map(([c, d]) => `<span class="c">${c.padEnd(12)}</span>${esc(d)}`).join('\n')
+    + '\n\n<span class="dim">' + esc(T('…y quizá algún comando secreto. Los guerreros no piden permiso.', '…and maybe a secret command. Warriors don\'t ask for permission.')) + '</span>',
+  views: () => {
+    fetch('/api/views', { cache: 'no-store' }).then(r => r.json()).then(d => {
+      print(T(`<span class="ok">●</span> ${d.views} visitas únicas al perfil`, `<span class="ok">●</span> ${d.views} unique profile views`));
+    }).catch(() => print(T('<span class="err">contador no disponible</span>', '<span class="err">counter unavailable</span>')));
+    return null;
+  },
+  whoami: () => T(
+    '<span class="c">Edgar David Velasco Pinzón</span>\nSenior Backend Engineer · Bogotá, Colombia\n12+ años de experiencia · 10+ en backend Java\nSalud · Telecomunicaciones · Seguros · Banca · Gobierno\n<span class="ok">● Disponible para trabajo remoto (empleado o freelance)</span>',
+    '<span class="c">Edgar David Velasco Pinzón</span>\nSenior Backend Engineer · Bogotá, Colombia\n12+ years of experience · 10+ in Java backend\nHealthcare · Telecom · Insurance · Banking · Government\n<span class="ok">● Available for remote work (full-time or freelance)</span>'
+  ),
+  skills: () => $$('#skills .card').map(c =>
+    `<span class="c">${esc(txt(c.querySelector('h3')))}</span>\n  ${esc($$('.chip', c).map(txt).join(' · '))}`
+  ).join('\n'),
+  projects: () => $$('#projects .project').map(p =>
+    `<span class="c">${esc(txt(p.querySelector('h3')))}</span>\n  <a href="${esc(p.href)}" target="_blank" rel="noopener">${esc(p.href.replace('https://', ''))}</a>  <span class="dim">${esc($$('.chip', p).map(txt).join(', '))}</span>`
+  ).join('\n'),
+  experience: () => $$('.job').map(j =>
+    `<span class="dim">${esc(txt(j.querySelector('.when')))}</span>  ${esc(txt(j.querySelector('h3')))}\n  <span class="c">${esc(txt(j.querySelector('.org')))}</span>`
+  ).join('\n'),
+  contact: () => `✉  <a href="mailto:${EMAIL}">${EMAIL}</a>\n☎  <a href="${waChatUrl()}" target="_blank" rel="noopener">WhatsApp +57 320 869 6139</a>\nin <a href="${LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/edgar-david-velasco-pinzon</a>\n⌂  <a href="${GITHUB}" target="_blank" rel="noopener">github.com/sotico91</a>`,
+  tour: () => { setTimeout(startTour, 300); return T('<span class="ok">▶ Iniciando recorrido guiado…</span>', '<span class="ok">▶ Starting guided tour…</span>'); },
+  theme: () => { themeBtn.click(); return T('Tema cambiado.', 'Theme switched.'); },
+  lang: () => { langBtn.click(); return T('Idioma: español.', 'Language: English.'); },
+  sound: () => { setSound(!soundOn); return soundOn ? T('Sonido activado 🔊', 'Sound on 🔊') : T('Sonido desactivado 🔇', 'Sound off 🔇'); },
+  vela: () => T(
+    `<span class="c">VELA</span> · Virtual Engineering Liaison Assistant
+Asistente de este portafolio. Sereno, educado y algo irónico.
+Pruebe <span class="c">tour</span> para un recorrido con voz.`,
+    `<span class="c">VELA</span> · Virtual Engineering Liaison Assistant
+This portfolio's assistant. Calm, polite, slightly dry.
+Try <span class="c">tour</span> for a voice-guided walkthrough.`
+  ),
+  guerrero: () => {
+    if (!soundOn) setSound(true);
+    setPersona(persona === 'guerrero' ? 'vela' : 'guerrero', true);
+    return persona === 'guerrero'
+      ? T('<span class="ok">⚔️ Modo guerrero activado.</span> Más te vale estar a la altura.', '<span class="ok">⚔️ Warrior mode on.</span> You had better keep up.')
+      : T('Modo formal restablecido. VELA a su servicio.', 'Formal mode restored. VELA at your service.');
+  },
+  share: () => { window.open(waShareUrl(), '_blank', 'noopener'); return T('Abriendo WhatsApp para compartir…', 'Opening WhatsApp to share…'); },
+  ls: () => '<span class="c">about/</span>  <span class="c">skills/</span>  <span class="c">projects/</span>  <span class="c">experience/</span>  contact.md',
+  clear: () => { out.innerHTML = ''; return null; },
+  'sudo hire-edgar': () => {
+    chord();
+    setTimeout(() => { location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(T('Oportunidad laboral', 'Job opportunity')); }, 900);
+    return T('<span class="ok">✔ Permiso concedido. Abriendo tu correo…</span>', '<span class="ok">✔ Permission granted. Opening your email…</span>');
+  }
+};
+const aliases = { about: 'whoami', exp: 'experience', proj: 'projects', '?': 'help', cls: 'clear' };
+function run(line) {
+  const raw = line.trim();
+  if (!raw) return;
+  hist.push(raw); hi = hist.length;
+  print(`<span class="ok">edgar@portfolio:~$</span> ${esc(raw)}`);
+  let key = raw.toLowerCase().replace(/\s+/g, ' ');
+  key = aliases[key] || key;
+  const fn = commands[key];
+  if (fn) {
+    const res = fn();
+    if (res) print(res);
+    blip(900, 0.05, 'triangle', 0.025);
+    okCount++;
+    if (key === 'sudo hire-edgar') sayLine('hire');
+    else if (!['tour', 'sound', 'clear', 'guerrero'].includes(key) && okCount % 3 === 1) sayLine('ack');
+  } else {
+    print(T(
+      `<span class="err">comando no encontrado: ${esc(raw)}</span> · escribe <span class="c">help</span>`,
+      `<span class="err">command not found: ${esc(raw)}</span> · type <span class="c">help</span>`
+    ));
+    blip(200, 0.12, 'sawtooth', 0.02);
+    sayLine('error');
+  }
+}
+$('#termForm').addEventListener('submit', e => { e.preventDefault(); run(tin.value); tin.value = ''; });
+tin.addEventListener('keydown', e => {
+  if (e.key === 'ArrowUp' && hi > 0) { hi--; tin.value = hist[hi]; e.preventDefault(); }
+  else if (e.key === 'ArrowDown') { hi = Math.min(hist.length, hi + 1); tin.value = hist[hi] || ''; e.preventDefault(); }
+  else if (e.key.length === 1) blip(1300, 0.012, 'square', 0.008);
+});
+$('#quick').addEventListener('click', e => { const b = e.target.closest('[data-cmd]'); if (b) run(b.dataset.cmd); });
+$('.term').addEventListener('click', e => { if (!e.target.closest('a')) tin.focus({ preventScroll: true }); });
+
+/* ---------------- Guided tour ---------------- */
+const steps = ['#top', '#experience', '#skills', '#projects', '#terminal', '#contact'].map(sel => ({ sel }));
+let tourIdx = -1, tourGen = 0;
+const tourBox = $('#tour');
+function startTour() {
+  closeIntro(false);
+  tourIdx = 0;
+  tourBox.hidden = false;
+  document.body.classList.add('touring');
+  showStep();
+}
+function endTour() {
+  tourGen++;
+  tourIdx = -1;
+  tourBox.hidden = true;
+  tourBox.classList.remove('speaking');
+  document.body.classList.remove('touring');
+  $$('.tour-focus').forEach(x => x.classList.remove('tour-focus'));
+  stopVoice();
+}
+function showStep() {
+  const gen = ++tourGen, s = steps[tourIdx], target = $(s.sel), text = voiceLines().tour[L()][tourIdx];
+  $$('.tour-focus').forEach(x => x.classList.remove('tour-focus'));
+  target.classList.add('tour-focus');
+  $$('.reveal', target).forEach(x => x.classList.add('in'));
+  target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  $('#tourStep').textContent = (persona === 'guerrero' ? 'VELA ⚔️ ' : 'VELA · ') + T('Paso', 'Step') + ' ' + (tourIdx + 1) + '/' + steps.length;
+  $('#tourProgress').style.width = ((tourIdx + 1) / steps.length * 100) + '%';
+  $('#tourPrev').disabled = tourIdx === 0;
+  $('#tourNext').textContent = tourIdx === steps.length - 1 ? T('Terminar ✓', 'Finish ✓') : T('Siguiente →', 'Next →');
+  const p = $('#tourText');
+  if (reduceMotion) p.textContent = text;
+  else {
+    let k = 0;
+    const typeIt = () => { if (gen !== tourGen) return; k += 2; p.textContent = text.slice(0, k); if (k < text.length) setTimeout(typeIt, 14); };
+    typeIt();
+  }
+  tourBox.classList.toggle('speaking', soundOn && 'speechSynthesis' in window);
+  hud();
+  speakStep(tourIdx + 1, text, ok => {
+    if (gen !== tourGen) return;
+    tourBox.classList.remove('speaking');
+    if (ok && tourIdx < steps.length - 1) setTimeout(() => { if (gen === tourGen) nextStep(); }, 900);
+  });
+}
+function nextStep() { if (tourIdx >= steps.length - 1) { chord(); endTour(); return; } tourIdx++; showStep(); }
+function prevStep() { if (tourIdx > 0) { tourIdx--; showStep(); } }
+$('#tourNext').addEventListener('click', nextStep);
+$('#tourPrev').addEventListener('click', prevStep);
+$('#tourClose').addEventListener('click', endTour);
+$('#tourVoice').addEventListener('click', () => { setSound(!soundOn); if (tourIdx >= 0) showStep(); });
+$('#tourBtn').addEventListener('click', () => { if (!soundOn) setSound(true); startTour(); });
+$('#heroTour').addEventListener('click', () => { if (!soundOn) setSound(true); startTour(); });
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input, textarea')) return;
+  if (tourIdx >= 0) {
+    if (e.key === 'ArrowRight') nextStep();
+    else if (e.key === 'ArrowLeft') prevStep();
+    else if (e.key === 'Escape') endTour();
+  } else if (e.key === 'Escape' && !intro.classList.contains('hide')) closeIntro(false);
+});
+
+/* ---------------- Intro ---------------- */
+const intro = $('#intro');
+let introGen = 0;
+function introLines() {
+  return L() === 'es'
+    ? [['whoami', 'Edgar David Velasco Pinzón · Senior Backend Engineer'],
+       ['cat stack.txt', 'Java · Spring Boot · Microservicios · Kafka · AWS · Azure'],
+       ['uptime', '12+ años construyendo software · disponible en remoto'],
+       ['vela --init', '✔ VELA en línea · asistente listo']]
+    : [['whoami', 'Edgar David Velasco Pinzón · Senior Backend Engineer'],
+       ['cat stack.txt', 'Java · Spring Boot · Microservices · Kafka · AWS · Azure'],
+       ['uptime', '12+ years building software · available for remote work'],
+       ['vela --init', '✔ VELA online · assistant ready']];
+}
+function setIntroTexts() {
+  $('#startTour').textContent = T('🎧 Recorrido con VELA, asistente con voz', '🎧 Tour with VELA, voice assistant');
+  $('#skipIntro').textContent = T('Explorar por mi cuenta', 'Explore on my own');
+  $('#introHint').innerHTML =
+    `<button data-setlang="es" class="${L() === 'es' ? 'cur' : ''}">ES</button>·<button data-setlang="en" class="${L() === 'en' ? 'cur' : ''}">EN</button> · ` +
+    esc(T('Esc para saltar', 'Esc to skip'));
+}
+async function typeIntro() {
+  const gen = ++introGen, el = $('#introText');
+  el.innerHTML = '';
+  $('#introActions').classList.remove('show');
+  for (const [cmd, res] of introLines()) {
+    const line = document.createElement('div');
+    line.innerHTML = '<span class="ok">➜</span> <span class="dim">~</span> ';
+    const span = document.createElement('span');
+    span.className = 'c';
+    line.appendChild(span);
+    el.appendChild(line);
+    for (const ch of cmd) {
+      if (gen !== introGen) return;
+      span.textContent += ch;
+      blip(1400, 0.015, 'square', 0.01);
+      if (!reduceMotion) await sleep(42);
+    }
+    if (!reduceMotion) await sleep(220);
+    if (gen !== introGen) return;
+    const o = document.createElement('div');
+    o.textContent = res;
+    if (res.startsWith('✔')) o.className = 'ok';
+    el.appendChild(o);
+    if (!reduceMotion) await sleep(260);
+  }
+  $('#introActions').classList.add('show');
+}
+function closeIntro(withTour) {
+  if (intro.classList.contains('hide')) return;
+  introGen++;
+  intro.classList.add('hide');
+  document.body.style.overflow = '';
+  sessionStorage.setItem('introSeen', '1');
+  setTimeout(countUp, 300);
+  if (withTour) startTour();
+}
+$('#startTour').addEventListener('click', () => { setSound(true); chord(); closeIntro(true); });
+$('#skipIntro').addEventListener('click', () => closeIntro(false));
+$('#introHint').addEventListener('click', e => {
+  const b = e.target.closest('[data-setlang]');
+  if (b) applyLang(b.dataset.setlang);
+});
+
+/* ---------------- WhatsApp share ---------------- */
+const SITE_URL = 'https://cv.edgarvelasco.workers.dev';
+const WA_NUMBER = '573208696139';
+function waChatUrl() {
+  const msg = T(
+    'Hola Edgar, vi tu portafolio y me gustaría hablar contigo sobre una oportunidad.',
+    'Hi Edgar, I saw your portfolio and would like to talk to you about an opportunity.'
+  );
+  return `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent(msg);
+}
+function waShareUrl() {
+  const msg = T(
+    `Mira el portafolio interactivo de Edgar David Velasco Pinzón, Senior Backend Engineer (Java · Spring Boot · Microservicios · AWS). Tiene recorrido guiado con voz y una terminal para explorarlo: ${SITE_URL}`,
+    `Check out Edgar David Velasco Pinzón's interactive portfolio, Senior Backend Engineer (Java · Spring Boot · Microservices · AWS). It has a voice-guided tour and a terminal to explore it: ${SITE_URL}`
+  );
+  return 'https://wa.me/?text=' + encodeURIComponent(msg);
+}
+
+/* ---------------- Init ---------------- */
+function refreshDynamic() {
+  $('#waShare').href = waShareUrl();
+  $('#waChat').href = waChatUrl();
+  renderFilters();
+  startTyper();
+  tin.placeholder = T('escribe help y presiona Enter', 'type help and press Enter');
+  setIntroTexts();
+  if (!intro.classList.contains('hide')) typeIntro();
+  if (tourIdx >= 0) showStep();
+}
+const showIntro = !sessionStorage.getItem('introSeen') || /[?&]intro/.test(location.search);
+if (showIntro) document.body.style.overflow = 'hidden';
+else { intro.classList.add('hide'); countUp(); }
+applyTheme(root.getAttribute('data-theme') || 'dark');
+setPersona(persona, false);
+setSound(soundOn);
+applyLang(L());
+print(T(
+  'Bienvenido. Escribe <span class="c">help</span> para ver los comandos, o usa los botones de abajo.',
+  'Welcome. Type <span class="c">help</span> to see the commands, or use the buttons below.'
+), 'dim');
+$('#year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Generated: Rumi web demo (rebuild with tools/build_rumi_web.sh)
+public/rumi-app/
+.rumi-build/
+
+# Wrangler / Node
+.wrangler/
+node_modules/
+
+# Python
+.venv/
+__pycache__/
+
+# Voice samples and scratch audio
+muestras/
+*.wav
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
