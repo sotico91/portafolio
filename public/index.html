@@ -78,6 +78,12 @@
   }
   .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .8rem; }
   h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.1; margin: 14px 0 12px; letter-spacing: -1px; }
+  /* Hero name: soft accent glow + depth shadow, gently breathing */
+  .hero-name { text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 42px color-mix(in srgb, var(--accent-2) 35%, transparent), 0 6px 22px rgba(0,0,0,.55);
+    animation: nameGlow 4.5s ease-in-out infinite; }
+  @keyframes nameGlow { 50% { text-shadow: 0 0 26px color-mix(in srgb, var(--accent) 75%, transparent), 0 0 60px color-mix(in srgb, var(--accent-2) 45%, transparent), 0 6px 22px rgba(0,0,0,.55); } }
+  [data-theme="light"] .hero-name { animation: none; text-shadow: 0 0 16px color-mix(in srgb, var(--accent) 35%, transparent), 0 4px 14px rgba(15,23,42,.18); }
+  @media (prefers-reduced-motion: reduce) { .hero-name { animation: none; } }
   .role { font-size: clamp(1.1rem, 2.3vw, 1.4rem); color: var(--muted); }
   .role b { color: var(--text); font-weight: 600; }
   .hero p.lead { max-width: 680px; margin-top: 20px; color: var(--muted); font-size: 1.05rem; }
@@ -302,6 +308,36 @@
     box-shadow: 0 0 10px var(--accent), 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
   .tour.speaking .orb { animation: orb 1.1s ease-in-out infinite; }
   @keyframes orb { 50% { box-shadow: 0 0 18px var(--accent), 0 0 0 5px color-mix(in srgb, var(--accent) 20%, transparent); } }
+  /* Warrior entrance: shake, red flash, big swords */
+  body.w-shake { animation: wshake .5s cubic-bezier(.36,.07,.19,.97); }
+  @keyframes wshake { 10%, 90% { transform: translate(-2px, 1px); } 20%, 80% { transform: translate(4px, -2px); } 30%, 50%, 70% { transform: translate(-7px, 3px); } 40%, 60% { transform: translate(7px, -3px); } }
+  .w-flash { position: fixed; inset: 0; z-index: 90; pointer-events: none; display: grid; place-items: center;
+    background: radial-gradient(circle, rgba(251,191,36,.35), rgba(239,68,68,.45) 45%, rgba(127,29,29,.6)); animation: wflash 1.3s ease-out forwards; }
+  .w-flash span { font-size: min(34vw, 260px); filter: drop-shadow(0 0 40px #ef4444); animation: wsword 1.3s cubic-bezier(.2,1.4,.4,1) forwards; }
+  .w-flash b { position: absolute; bottom: 22%; font: 800 clamp(1.4rem, 4vw, 2.6rem) system-ui, sans-serif; letter-spacing: 6px; color: #fde68a; text-shadow: 0 0 20px #ef4444; animation: wsword 1.3s ease-out forwards; }
+  @keyframes wflash { 0% { opacity: 0; } 12% { opacity: 1; } 70% { opacity: .85; } 100% { opacity: 0; } }
+  @keyframes wsword { 0% { transform: scale(2.6) rotate(-25deg); opacity: 0; } 25% { transform: scale(1) rotate(0); opacity: 1; } 75% { opacity: 1; } 100% { transform: scale(.9); opacity: 0; } }
+  /* Warrior terminal prompt */
+  [data-persona="guerrero"] .term-line .prompt, [data-persona="guerrero"] .term .wp { color: #fbbf24; text-shadow: 0 0 8px rgba(239,68,68,.6); }
+  [data-persona="guerrero"] .term-line input { caret-color: #ef4444; }
+  [data-persona="guerrero"] .term { box-shadow: 0 0 0 1px rgba(251,191,36,.35), 0 0 40px rgba(239,68,68,.18); }
+  /* Power level */
+  .power { position: fixed; left: 20px; bottom: 20px; z-index: 45; width: 210px; padding: 10px 14px; border-radius: 14px;
+    background: rgba(15,10,10,.82); border: 1px solid rgba(251,191,36,.45); backdrop-filter: blur(8px); color: #fde68a;
+    font: 700 .72rem ui-monospace, Consolas, monospace; letter-spacing: 1.5px; box-shadow: 0 0 24px rgba(239,68,68,.25); transition: transform .3s, opacity .3s; }
+  .power[hidden] { display: none; }
+  .power-row { display: flex; justify-content: space-between; margin-bottom: 7px; }
+  .power-bar { height: 8px; border-radius: 8px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .power-bar div { height: 100%; width: 0; background: linear-gradient(90deg, #fbbf24, #ef4444); transition: width .5s cubic-bezier(.2,1.2,.4,1); box-shadow: 0 0 10px #ef4444; }
+  .power.bump { transform: scale(1.06); }
+  .power.max { border-color: #ef4444; animation: pmax 1s ease-in-out infinite; }
+  @keyframes pmax { 50% { box-shadow: 0 0 34px rgba(239,68,68,.7), 0 0 0 3px rgba(251,191,36,.4); } }
+  @media (max-width: 760px) { .power { left: 10px; bottom: 10px; width: 170px; } }
+  /* Sparks following the cursor */
+  .spark { position: fixed; z-index: 95; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, #fff7d6, #fbbf24 45%, #ef4444 80%, transparent); box-shadow: 0 0 8px #fbbf24;
+    animation: spark .7s ease-out forwards; }
+  @keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
 
   /* Project filters */
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 26px; }
@@ -369,7 +405,7 @@
 <header class="hero" id="top">
   <div class="wrap">
     <div class="eyebrow"><span data-lang="es">Disponible · Remoto</span><span data-lang="en">Available · Remote</span></div>
-    <h1>Edgar David Velasco Pinzón</h1>
+    <h1 class="hero-name">Edgar David Velasco Pinzón</h1>
     <div class="role"><b>Senior Backend Engineer</b> · Java · Spring Boot · <span data-lang="es">Microservicios</span><span data-lang="en">Microservices</span> · AWS / Azure</div>
     <div class="typer" aria-hidden="true"><span id="typer"></span><span class="caret">▌</span></div>
     <p class="lead" data-lang="es">
@@ -575,12 +611,12 @@
       <div class="phone" id="phone">
         <div class="phone-notch"></div>
         <div class="phone-screen" id="phoneScreen">
-          <img src="rumi/1-inicio.jpg" alt="Rumi: inicio" class="shot on" loading="lazy">
-          <img src="rumi/2-agregar.jpg" alt="Rumi: agregar gasto" class="shot" loading="lazy">
-          <img src="rumi/3-plan.jpg" alt="Rumi: plan y límites" class="shot" loading="lazy">
-          <img src="rumi/4-pregunta.jpg" alt="Rumi: pregúntale a Rumi" class="shot" loading="lazy">
-          <img src="rumi/5-patrimonio.jpg" alt="Rumi: patrimonio" class="shot" loading="lazy">
-          <img src="rumi/6-actividad.jpg" alt="Rumi: actividad" class="shot" loading="lazy">
+          <img src="rumi/1-inicio.jpg" alt="Rumi: inicio" class="shot on" decoding="async">
+          <img src="rumi/2-agregar.jpg" alt="Rumi: agregar gasto" class="shot" decoding="async">
+          <img src="rumi/3-plan.jpg" alt="Rumi: plan y límites" class="shot" decoding="async">
+          <img src="rumi/4-pregunta.jpg" alt="Rumi: pregúntale a Rumi" class="shot" decoding="async">
+          <img src="rumi/5-patrimonio.jpg" alt="Rumi: patrimonio" class="shot" decoding="async">
+          <img src="rumi/6-actividad.jpg" alt="Rumi: actividad" class="shot" decoding="async">
         </div>
       </div>
       <div class="phone-dots" id="phoneDots" role="tablist" aria-label="Capturas / Screenshots"></div>
@@ -715,7 +751,7 @@
       <div class="term-bar"><i></i><i></i><i></i><span>edgar@portfolio: ~ — bash</span></div>
       <div class="term-body" id="termOut" aria-live="polite"></div>
       <form class="term-line" id="termForm" autocomplete="off">
-        <span class="prompt">edgar@portfolio:~$</span>
+        <span class="prompt" id="termPrompt">edgar@portfolio:~$</span>
         <input id="termIn" spellcheck="false" autocapitalize="off" aria-label="Terminal">
       </form>
     </div>
@@ -769,7 +805,10 @@
 <!-- VELA voice lines: single source for subtitles and for audio generation (audio/<group>-<lang>-<n>.mp3) -->
 <script id="voice-data" type="application/json">
 {
-  "voices": { "es": "es-CO-GonzaloNeural", "en": "en-GB-RyanNeural" },
+  "voices": {
+    "es": "es-CO-GonzaloNeural",
+    "en": "en-GB-RyanNeural"
+  },
   "tour": {
     "es": [
       "Buenas. Soy VELA, el asistente de este portafolio. Le presento a Edgar David Velasco Pinzón: ingeniero backend senior, más de doce años con Java, Spring Boot y microservicios. Yo me encargo del recorrido; él, del código.",
@@ -789,57 +828,111 @@
     ]
   },
   "welcome": {
-    "es": ["Sistemas en línea. Bienvenido al portafolio de Edgar David Velasco Pinzón."],
-    "en": ["Systems online. Welcome to Edgar David Velasco Pinzón's portfolio."]
+    "es": [
+      "Sistemas en línea. Bienvenido al portafolio de Edgar David Velasco Pinzón."
+    ],
+    "en": [
+      "Systems online. Welcome to Edgar David Velasco Pinzón's portfolio."
+    ]
   },
   "ack": {
-    "es": ["Enseguida.", "Por supuesto.", "Aquí lo tiene."],
-    "en": ["Right away.", "Of course.", "Here you are."]
+    "es": [
+      "Enseguida.",
+      "Por supuesto.",
+      "Aquí lo tiene."
+    ],
+    "en": [
+      "Right away.",
+      "Of course.",
+      "Here you are."
+    ]
   },
   "error": {
-    "es": ["Ese comando no existe. Audaz intento, eso sí.", "Interesante elección. Pruebe con help.", "No lo encuentro. Y he buscado con esmero."],
-    "en": ["That command doesn't exist. Bold attempt, though.", "An interesting choice. Try help.", "Not found. And I did look rather carefully."]
+    "es": [
+      "Ese comando no existe. Audaz intento, eso sí.",
+      "Interesante elección. Pruebe con help.",
+      "No lo encuentro. Y he buscado con esmero."
+    ],
+    "en": [
+      "That command doesn't exist. Bold attempt, though.",
+      "An interesting choice. Try help.",
+      "Not found. And I did look rather carefully."
+    ]
   },
   "hire": {
-    "es": ["Permiso concedido. Excelente decisión, si me permite decirlo."],
-    "en": ["Permission granted. An excellent decision, if I may say so."]
+    "es": [
+      "Permiso concedido. Excelente decisión, si me permite decirlo."
+    ],
+    "en": [
+      "Permission granted. An excellent decision, if I may say so."
+    ]
   },
   "guerrero": {
-    "voices": { "es": "es-CO-GonzaloNeural", "en": "en-US-ChristopherNeural" },
-    "prosody": { "rate": "+10%", "pitch": "-4Hz" },
+    "voices": {
+      "es": "es-CO-GonzaloNeural",
+      "en": "en-US-ChristopherNeural"
+    },
+    "prosody": {
+      "rate": "+6%",
+      "pitch": "-4Hz"
+    },
     "tour": {
       "es": [
-        "Escucha bien, porque no lo voy a repetir. Este es Edgar David Velasco Pinzón: ingeniero backend senior, más de doce años dominando Java, Spring Boot y microservicios. Su nivel de poder supera con creces el promedio.",
-        "Su historial de batallas: proyectos remotos para España en salud, telecomunicaciones y gobierno. Antes, banca, seguros y la Bolsa de Valores de Colombia. Sistemas críticos. Ningún bug salió ileso.",
-        "Sus técnicas: arquitectura hexagonal, APIs REST, Kafka, SQS, AWS, Azure, Docker, Kubernetes y CI/CD. Entrenó cada una hasta dominarla. ¿Esperabas menos?",
-        "Sus proyectos en GitHub: APIs bancarias, Kafka, microservicios en punto NET y Rumi, una app de finanzas. Fíltralos por tecnología, si es que puedes seguirle el ritmo.",
-        "¿Te crees desarrollador? Demuéstralo en la terminal. Escribe help, y no me hagas perder el tiempo.",
-        "Ya lo viste. Si tienes un proyecto digno de su nivel, contáctalo. Pero no tardes: los grandes guerreros no esperan para siempre."
+        "Escúchame bien, porque no pienso repetirlo. Este es Edgar David Velasco Pinzón: ingeniero backend senior, más de doce años dominando Java, Spring Boot y microservicios. Un guerrero de élite. No como tú.",
+        "Su historial de batallas: proyectos remotos para España en salud, telecomunicaciones y gobierno. Antes, banca, seguros y la Bolsa de Valores de Colombia. Sistemas críticos. Ningún bug sobrevivió para contarlo.",
+        "Sus técnicas: arquitectura hexagonal, APIs REST, Kafka, SQS, AWS, Azure, Docker, Kubernetes y CI/CD. Las entrenó una por una hasta superar sus propios límites. El orgullo de un guerrero no admite menos.",
+        "Sus proyectos en GitHub: APIs bancarias, Kafka, microservicios en punto NET y Rumi, una app de finanzas. Fíltralos por tecnología… si es que tu nivel te alcanza para seguirle el ritmo.",
+        "¿Te crees desarrollador? Ja. Demuéstralo en la terminal. Escribe help y no me hagas perder el tiempo, debilucho.",
+        "Ya viste suficiente. Si tienes un proyecto digno de su nivel, contáctalo. Pero no tardes: un guerrero de élite no espera a nadie."
       ],
       "en": [
-        "Listen closely, because I won't repeat myself. This is Edgar David Velasco Pinzón: a senior backend engineer with over twelve years mastering Java, Spring Boot and microservices. His power level is far above average.",
-        "His battle record: remote projects for Spain in healthcare, telecom and government. Before that, banking, insurance and the Colombia Stock Exchange. Critical systems. No bug walked away unharmed.",
-        "His techniques: hexagonal architecture, REST APIs, Kafka, SQS, AWS, Azure, Docker, Kubernetes and CI/CD. He trained each one until he mastered it. Did you expect anything less?",
-        "His projects on GitHub: banking APIs, Kafka, dot NET microservices and Rumi, a finance app. Filter them by technology, if you can keep up.",
-        "You think you're a developer? Prove it in the terminal. Type help, and don't waste my time.",
-        "You've seen enough. If you have a project worthy of his level, reach out. But don't take too long. Great warriors don't wait forever."
+        "Listen carefully, because I won't say it twice. This is Edgar David Velasco Pinzón: a senior backend engineer with over twelve years mastering Java, Spring Boot and microservices. An elite warrior. Unlike you.",
+        "His battle record: remote projects for Spain in healthcare, telecom and government. Before that, banking, insurance and the Colombia Stock Exchange. Critical systems. No bug lived to tell the tale.",
+        "His techniques: hexagonal architecture, REST APIs, Kafka, SQS, AWS, Azure, Docker, Kubernetes and CI/CD. He trained each one until he broke past his own limits. A warrior's pride accepts nothing less.",
+        "His projects on GitHub: banking APIs, Kafka, dot NET microservices and Rumi, a finance app. Filter them by technology… if your level is even high enough to keep up.",
+        "You think you're a developer? Ha. Prove it in the terminal. Type help, and don't waste my time, weakling.",
+        "You've seen enough. If you have a project worthy of his level, reach out. But don't be slow: an elite warrior waits for no one."
       ]
     },
     "welcome": {
-      "es": ["Así que llegaste hasta aquí. Bienvenido al portafolio de Edgar David Velasco Pinzón. Intenta estar a la altura."],
-      "en": ["So, you made it this far. Welcome to Edgar David Velasco Pinzón's portfolio. Try to keep up."]
+      "es": [
+        "Hmph. Así que otro visitante se atreve a entrar. Bienvenido al portafolio de Edgar David Velasco Pinzón. Demuéstrame que no eres tan débil como pareces."
+      ],
+      "en": [
+        "Hmph. So another visitor dares to enter. Welcome to Edgar David Velasco Pinzón's portfolio. Show me you're not as weak as you look."
+      ]
     },
     "ack": {
-      "es": ["Hmph. Como quieras.", "Ahí lo tienes.", "Hecho. Ni lo sentí."],
-      "en": ["Hmph. As you wish.", "There you go.", "Done. Didn't even break a sweat."]
+      "es": [
+        "Hmph. Como quieras.",
+        "Ahí lo tienes. No te acostumbres.",
+        "Hecho. Ni siquiera tuve que esforzarme."
+      ],
+      "en": [
+        "Hmph. As you wish.",
+        "There. Don't get used to it.",
+        "Done. I didn't even have to try."
+      ]
     },
     "error": {
-      "es": ["¡Insecto! Ese comando ni siquiera existe.", "¿Eso es todo lo que tienes? Escribe help.", "Patético. Inténtalo otra vez, insecto."],
-      "en": ["Insect! That command doesn't even exist.", "Is that all you've got? Type help.", "Pathetic. Try again, insect."]
+      "es": [
+        "¿Eso es todo? Patético. Ese comando ni siquiera existe.",
+        "Debilucho. Hasta un soldado raso escribe mejor que tú. Prueba con help.",
+        "No me hagas reír. Inténtalo otra vez, y esta vez con orgullo."
+      ],
+      "en": [
+        "Is that all? Pathetic. That command doesn't even exist.",
+        "Weakling. Even a foot soldier types better than you. Try help.",
+        "Don't make me laugh. Try again, and this time with some pride."
+      ]
     },
     "hire": {
-      "es": ["Por fin una decisión digna. Nadie toca este perfil, salvo quien sepa valorarlo."],
-      "en": ["Finally, a worthy decision. No one touches this profile, except those who know its worth."]
+      "es": [
+        "Por fin una decisión digna. Edgar no lucha por cualquiera… pero por ti hará una excepción. No lo desaproveches."
+      ],
+      "en": [
+        "Finally, a worthy decision. Edgar doesn't fight for just anyone… but for you, he'll make an exception. Don't waste it."
+      ]
     }
   }
 }
@@ -971,11 +1064,120 @@ function setPersona(p, announce) {
   persona = p;
   localStorage.setItem('persona', p);
   root.setAttribute('data-persona', p);
+  warrior.set(p === 'guerrero', announce);
   if (!announce) return;
   hud();
   if (tourIdx >= 0) showStep();
   else setTimeout(() => sayLine('welcome'), 450);
 }
+
+/* ---------------- Warrior mode extras: entrance, prompt, power level, sparks ---------------- */
+const warrior = (() => {
+  let on = false, power = 0, maxed = false, lastSpark = 0, box = null;
+  const used = new Set();
+  const promptText = () => (on ? 'guerrero@portfolio:~⚔' : 'edgar@portfolio:~$');
+  function impact() {
+    if (!soundOn) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      const t = actx.currentTime;
+      // Low boom
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.5);
+      g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.62);
+      // Metallic clang (noise burst through a band-pass)
+      const n = actx.createBuffer(1, actx.sampleRate * 0.4, actx.sampleRate), d = n.getChannelData(0);
+      for (let k = 0; k < d.length; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / d.length, 3);
+      const src = actx.createBufferSource(), bp = actx.createBiquadFilter(), g2 = actx.createGain();
+      src.buffer = n; bp.type = 'bandpass'; bp.frequency.value = 3200; bp.Q.value = 6; g2.gain.value = 0.18;
+      src.connect(bp); bp.connect(g2); g2.connect(actx.destination); src.start(t + 0.05);
+    } catch (e) {}
+  }
+  function entrance() {
+    impact();
+    const f = document.createElement('div');
+    f.className = 'w-flash';
+    f.innerHTML = '<span>⚔️</span><b>' + esc(T('MODO GUERRERO', 'WARRIOR MODE')) + '</b>';
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 1400);
+    if (!reduceMotion) {
+      document.body.classList.remove('w-shake'); void document.body.offsetWidth;
+      document.body.classList.add('w-shake');
+      setTimeout(() => document.body.classList.remove('w-shake'), 600);
+      burst(innerWidth / 2, innerHeight / 2, 40, 260);
+    }
+  }
+  function ensureBox() {
+    if (box) return box;
+    box = document.createElement('div');
+    box.className = 'power'; box.hidden = true;
+    box.setAttribute('aria-live', 'polite');
+    box.innerHTML = '<div class="power-row"><span id="powerLabel"></span><span id="powerVal">0%</span></div><div class="power-bar"><div id="powerFill"></div></div>';
+    document.body.appendChild(box);
+    return box;
+  }
+  function render(bump) {
+    ensureBox();
+    box.hidden = !on;
+    $('#powerLabel').textContent = '⚔️ ' + T('PODER', 'POWER');
+    $('#powerVal').textContent = power + '%';
+    $('#powerFill').style.width = power + '%';
+    box.classList.toggle('max', power >= 100);
+    if (bump) { box.classList.add('bump'); setTimeout(() => box.classList.remove('bump'), 250); }
+  }
+  // New commands give more power than repeated ones: exploring is rewarded
+  function gain(cmd) {
+    if (!on || maxed) return;
+    const before = power;
+    power = Math.min(100, power + (used.has(cmd) ? 3 : 12));
+    used.add(cmd);
+    render(true);
+    if (before < 50 && power >= 50 && power < 100) setTimeout(() => print(T(
+      '<span class="wp">⚔ Tu poder ha aumentado…</span> aunque sigue siendo insignificante. Sigue explorando.',
+      '<span class="wp">⚔ Your power has increased…</span> though it is still insignificant. Keep exploring.'
+    )), 300);
+    if (power >= 100) {
+      maxed = true;
+      entrance();
+      setTimeout(() => print(T(
+        '<span class="wp">⚡ ¡PODER AL 100%!</span> Hmph… admito que superaste mis expectativas. Solo queda una orden digna de ti: <span class="c">sudo hire-edgar</span>',
+        '<span class="wp">⚡ POWER AT 100%!</span> Hmph… I admit you exceeded my expectations. Only one order is worthy of you now: <span class="c">sudo hire-edgar</span>'
+      )), 500);
+    }
+  }
+  function burst(x, y, count = 14, dist = 70) {
+    for (let k = 0; k < count; k++) {
+      const a = Math.random() * Math.PI * 2, r = dist * (0.4 + Math.random() * 0.6);
+      spark(x, y, Math.cos(a) * r, Math.sin(a) * r);
+    }
+  }
+  function spark(x, y, dx, dy) {
+    const sp = document.createElement('i');
+    sp.className = 'spark';
+    sp.style.left = x + 'px'; sp.style.top = y + 'px';
+    sp.style.setProperty('--dx', dx + 'px'); sp.style.setProperty('--dy', dy + 'px');
+    sp.addEventListener('animationend', () => sp.remove());
+    document.body.appendChild(sp);
+  }
+  document.addEventListener('pointermove', e => {
+    if (!on || reduceMotion || e.pointerType !== 'mouse') return;
+    const now = performance.now();
+    if (now - lastSpark < 35) return;
+    lastSpark = now;
+    spark(e.clientX, e.clientY, (Math.random() - 0.5) * 30, 10 + Math.random() * 30);
+  });
+  document.addEventListener('pointerdown', e => { if (on && !reduceMotion) burst(e.clientX, e.clientY); });
+  function set(v, announce) {
+    on = v;
+    const pr = $('#termPrompt');
+    if (pr) pr.textContent = promptText();
+    if (on && announce) entrance();
+    render(false);
+  }
+  return { set, gain, promptText, refresh: () => render(false) };
+})();
 
 function sayLine(group) {
   if (!soundOn || tourIdx >= 0) return;
@@ -1157,6 +1359,13 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
 (function rumiPhone() {
   const screen = $('#phoneScreen'), dotsBox = $('#phoneDots');
   const shots = $$('.shot', screen);
+  // Retry a screenshot that failed to load, so the phone never shows a blank screen
+  shots.forEach(img => {
+    let tries = 0;
+    const retry = () => { if (tries++ < 2) setTimeout(() => { img.src = img.src.split('?')[0] + '?r=' + Date.now(); }, 600 * tries); };
+    img.addEventListener('error', retry);
+    if (img.complete && !img.naturalWidth) retry();
+  });
   let i = 0, timer = null, live = false;
   dotsBox.innerHTML = shots.map((s, k) => `<button role="tab" aria-label="${esc(s.alt)}"${k === 0 ? ' class="on"' : ''}></button>`).join('');
   const dots = $$('button', dotsBox);
@@ -1332,7 +1541,7 @@ Try <span class="c">tour</span> for a voice-guided walkthrough.
     if (!soundOn) setSound(true);
     setPersona(persona === 'guerrero' ? 'vela' : 'guerrero', true);
     return persona === 'guerrero'
-      ? T('<span class="ok">⚔️ Modo guerrero activado.</span> Más te vale estar a la altura.', '<span class="ok">⚔️ Warrior mode on.</span> You had better keep up.')
+      ? T('<span class="ok">⚔️ Modo guerrero activado.</span> Demuéstrame que no eres tan débil como pareces.', '<span class="ok">⚔️ Warrior mode on.</span> Show me you\'re not as weak as you look.')
       : T('Modo formal restablecido. VELA a su servicio.', 'Formal mode restored. VELA at your service.');
   },
   share: () => { window.open(waShareUrl(), '_blank', 'noopener'); return T('Abriendo WhatsApp para compartir…', 'Opening WhatsApp to share…'); },
@@ -1350,7 +1559,7 @@ function run(line) {
   const raw = line.trim();
   if (!raw) return;
   hist.push(raw); hi = hist.length;
-  print(`<span class="ok">edgar@portfolio:~$</span> ${esc(raw)}`);
+  print(`<span class="ok${persona === 'guerrero' ? ' wp' : ''}">${warrior.promptText()}</span> ${esc(raw)}`);
   let key = raw.toLowerCase().replace(/\s+/g, ' ');
   key = aliases[key] || key;
   const fn = commands[key];
@@ -1359,6 +1568,7 @@ function run(line) {
     if (res) print(res);
     blip(900, 0.05, 'triangle', 0.025);
     okCount++;
+    if (key !== 'guerrero') warrior.gain(key);
     if (key === 'sudo hire-edgar') sayLine('hire');
     else if (!['tour', 'sound', 'clear', 'guerrero'].includes(key) && okCount % 3 === 1) sayLine('ack');
   } else if (key.startsWith('sudo ')) {
@@ -1369,7 +1579,11 @@ function run(line) {
     blip(200, 0.12, 'sawtooth', 0.02);
   } else {
     errCount++;
-    print(T(
+    if (persona === 'guerrero') print(T(
+      `<span class="err">⚔ ¿«${esc(raw)}»? Ese comando no existe, debilucho.</span> Escribe <span class="c">help</span>` + (errCount % 3 === 0 ? ` o <span class="c">hint</span> si tanto te cuesta` : ''),
+      `<span class="err">⚔ "${esc(raw)}"? That command doesn't exist, weakling.</span> Type <span class="c">help</span>` + (errCount % 3 === 0 ? ` or <span class="c">hint</span> if it's that hard` : '')
+    ));
+    else print(T(
       `<span class="err">comando no encontrado: ${esc(raw)}</span> · escribe <span class="c">help</span>` + (errCount % 3 === 0 ? ` o <span class="c">hint</span> si buscas los secretos` : ''),
       `<span class="err">command not found: ${esc(raw)}</span> · type <span class="c">help</span>` + (errCount % 3 === 0 ? ` or <span class="c">hint</span> if you're hunting secrets` : '')
     ));
@@ -1429,6 +1643,7 @@ function showStep() {
     if (gen !== tourGen) return;
     tourBox.classList.remove('speaking');
     if (ok && tourIdx < steps.length - 1) setTimeout(() => { if (gen === tourGen) nextStep(); }, 900);
+    else if (ok) setTimeout(() => { if (gen === tourGen) { chord(); endTour(); } }, 2500);
   });
 }
 function nextStep() { if (tourIdx >= steps.length - 1) { chord(); endTour(); return; } tourIdx++; showStep(); }
@@ -1440,7 +1655,8 @@ $('#tourVoice').addEventListener('click', () => { setSound(!soundOn); if (tourId
 $('#tourBtn').addEventListener('click', () => { if (!soundOn) setSound(true); startTour(); });
 $('#heroTour').addEventListener('click', () => { if (!soundOn) setSound(true); startTour(); });
 document.addEventListener('keydown', e => {
-  if (e.target.matches('input, textarea')) return;
+  if (e.key === 'Escape' && tourIdx >= 0) { endTour(); return; }
+  if (e.target.matches?.('input, textarea')) return;
   if (tourIdx >= 0) {
     if (e.key === 'ArrowRight') nextStep();
     else if (e.key === 'ArrowLeft') prevStep();
@@ -1540,6 +1756,7 @@ function refreshDynamic() {
   setIntroTexts();
   if (!intro.classList.contains('hide')) typeIntro();
   if (tourIdx >= 0) showStep();
+  warrior.refresh();
 }
 const showIntro = !sessionStorage.getItem('introSeen') || /[?&]intro/.test(location.search);
 if (showIntro) document.body.style.overflow = 'hidden';
