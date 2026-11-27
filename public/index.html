@@ -1278,7 +1278,22 @@ const commands = {
     ['sound', T('activa o desactiva el sonido', 'toggle sound')],
     ['clear', T('limpia la terminal', 'clear the terminal')]
   ].map(([c, d]) => `<span class="c">${c.padEnd(12)}</span>${esc(d)}`).join('\n')
-    + '\n\n<span class="dim">' + esc(T('…y quizá algún comando secreto. Los guerreros no piden permiso.', '…and maybe a secret command. Warriors don\'t ask for permission.')) + '</span>',
+    + '\n\n<span class="dim">' + esc(T('…y hay 2 comandos secretos. ¿Te rindes? Escribe ', '…and there are 2 secret commands. Give up? Type ')) + '</span><span class="c">hint</span><span class="dim">' + esc(T(' (o curiosea con ls -a).', ' (or poke around with ls -a).')) + '</span>',
+  hint: () => {
+    const clues = [
+      T('Pista 1/4 · Un desarrollador de verdad sabe que algunos archivos se esconden. Prueba <span class="c">ls -a</span>.', 'Clue 1/4 · A real developer knows some files are hidden. Try <span class="c">ls -a</span>.'),
+      T('Pista 2/4 · VELA tiene otra personalidad. Es un guerrero orgulloso, y responde a su nombre… en español.', 'Clue 2/4 · VELA has another personality. A proud warrior, who answers to its name… in Spanish.'),
+      T('Pista 3/4 · Cuando no tienes permiso, en Linux lo pides con <span class="c">sudo</span>. ¿Y qué quieres hacer con Edgar? Contratarlo.', 'Clue 3/4 · When you lack permission on Linux, you ask with <span class="c">sudo</span>. And what do you want to do with Edgar? Hire him.'),
+      T('Pista 4/4 · Ya casi lo regalo: <span class="c">gu*****o</span> y <span class="c">sudo hire-*****</span>.', 'Clue 4/4 · I\'m practically giving it away: <span class="c">gu*****o</span> and <span class="c">sudo hire-*****</span>.')
+    ];
+    return clues[Math.min(hintIdx++, clues.length - 1)];
+  },
+  'ls -a': () => '<span class="dim">.</span>  <span class="dim">..</span>  <span class="c">.secretos</span>  <span class="c">about/</span>  <span class="c">skills/</span>  <span class="c">projects/</span>  <span class="c">experience/</span>  contact.md',
+  'cat .secretos': () => T(
+    '<span class="dim"># Dos puertas ocultas:</span>\n1. Despierta al guerrero que duerme en VELA. Basta con llamarlo por su nombre.\n2. Los guerreros no piden permiso: lo toman. <span class="c">sudo</span> + contratar + Edgar.',
+    '<span class="dim"># Two hidden doors:</span>\n1. Wake the warrior sleeping inside VELA. Just call it by its (Spanish) name.\n2. Warriors don\'t ask for permission, they take it. <span class="c">sudo</span> + hire + Edgar.'
+  ),
+  sudo: () => T('sudo: ¿qué quieres hacer como root? Pista: algo con <span class="c">hire</span>…', 'sudo: what do you want to do as root? Hint: something with <span class="c">hire</span>…'),
   views: () => {
     fetch('/api/views', { cache: 'no-store' }).then(r => r.json()).then(d => {
       print(T(`<span class="ok">●</span> ${d.views} visitas únicas al perfil`, `<span class="ok">●</span> ${d.views} unique profile views`));
@@ -1327,7 +1342,8 @@ Try <span class="c">tour</span> for a voice-guided walkthrough.`
     return T('<span class="ok">✔ Permiso concedido. Abriendo tu correo…</span>', '<span class="ok">✔ Permission granted. Opening your email…</span>');
   }
 };
-const aliases = { about: 'whoami', exp: 'experience', proj: 'projects', '?': 'help', cls: 'clear' };
+const aliases = { about: 'whoami', exp: 'experience', proj: 'projects', '?': 'help', cls: 'clear', 'ls -la': 'ls -a', 'ls -al': 'ls -a', 'cat secretos': 'cat .secretos', pista: 'hint', hints: 'hint' };
+let hintIdx = 0, errCount = 0;
 function run(line) {
   const raw = line.trim();
   if (!raw) return;
@@ -1343,10 +1359,17 @@ function run(line) {
     okCount++;
     if (key === 'sudo hire-edgar') sayLine('hire');
     else if (!['tour', 'sound', 'clear', 'guerrero'].includes(key) && okCount % 3 === 1) sayLine('ack');
-  } else {
+  } else if (key.startsWith('sudo ')) {
     print(T(
-      `<span class="err">comando no encontrado: ${esc(raw)}</span> · escribe <span class="c">help</span>`,
-      `<span class="err">command not found: ${esc(raw)}</span> · type <span class="c">help</span>`
+      `<span class="err">sudo: ${esc(raw.slice(5))}: permiso denegado.</span> Casi… a Edgar no se le ordena eso: se le contrata (<span class="c">hire</span>).`,
+      `<span class="err">sudo: ${esc(raw.slice(5))}: permission denied.</span> Close… you don't order Edgar to do that, you <span class="c">hire</span> him.`
+    ));
+    blip(200, 0.12, 'sawtooth', 0.02);
+  } else {
+    errCount++;
+    print(T(
+      `<span class="err">comando no encontrado: ${esc(raw)}</span> · escribe <span class="c">help</span>` + (errCount % 3 === 0 ? ` o <span class="c">hint</span> si buscas los secretos` : ''),
+      `<span class="err">command not found: ${esc(raw)}</span> · type <span class="c">help</span>` + (errCount % 3 === 0 ? ` or <span class="c">hint</span> if you're hunting secrets` : '')
     ));
     blip(200, 0.12, 'sawtooth', 0.02);
     sayLine('error');
