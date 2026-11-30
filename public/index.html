@@ -1057,12 +1057,13 @@ function speakStep(n, text, done) {
 // VELA reacts to events (welcome, ack, error, hire). Silent while the tour is narrating.
 // Persona: formal VELA (default) or "guerrero" (proud warrior attitude). Same voices, different lines and prosody.
 const VOICE = JSON.parse(document.getElementById('voice-data').textContent);
-let persona = localStorage.getItem('persona') === 'guerrero' ? 'guerrero' : 'vela';
+// Every visit starts in the calm VELA mode; warrior mode is only for the current page.
+let persona = 'vela';
+localStorage.removeItem('persona');
 const voiceLines = () => (persona === 'guerrero' ? VOICE.guerrero : VOICE);
 const audioPrefix = () => (persona === 'guerrero' ? 'g-' : '');
 function setPersona(p, announce) {
   persona = p;
-  localStorage.setItem('persona', p);
   root.setAttribute('data-persona', p);
   warrior.set(p === 'guerrero', announce);
   if (!announce) return;
