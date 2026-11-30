@@ -878,28 +878,28 @@
     },
     "tour": {
       "es": [
-        "Escúchame bien, porque no pienso repetirlo. Este es Edgar David Velasco Pinzón: ingeniero backend senior, más de doce años dominando Java, Spring Boot y microservicios. Un guerrero de élite. No como tú.",
+        "Escúchame bien, porque no pienso repetirlo. Este es Edgar David Velasco Pinzón: ingeniero backend senior, más de doce años dominando Java, Spring Boot y microservicios. Un guerrero de élite. Veamos si estás a su altura.",
         "Su historial de batallas: proyectos remotos para España en salud, telecomunicaciones y gobierno. Antes, banca, seguros y la Bolsa de Valores de Colombia. Sistemas críticos. Ningún bug sobrevivió para contarlo.",
         "Sus técnicas: arquitectura hexagonal, APIs REST, Kafka, SQS, AWS, Azure, Docker, Kubernetes y CI/CD. Las entrenó una por una hasta superar sus propios límites. El orgullo de un guerrero no admite menos.",
-        "Sus proyectos en GitHub: APIs bancarias, Kafka, microservicios en punto NET y Rumi, una app de finanzas. Fíltralos por tecnología… si es que tu nivel te alcanza para seguirle el ritmo.",
-        "¿Te crees desarrollador? Ja. Demuéstralo en la terminal. Escribe help y no me hagas perder el tiempo, debilucho.",
+        "Sus proyectos en GitHub: APIs bancarias, Kafka, microservicios en punto NET y Rumi, una app de finanzas. Fíltralos por tecnología… y a ver si logras seguirle el ritmo.",
+        "¿Eres desarrollador? Entonces demuéstralo en la terminal. Escribe help y empieza tu entrenamiento.",
         "Ya viste suficiente. Si tienes un proyecto digno de su nivel, contáctalo. Pero no tardes: un guerrero de élite no espera a nadie."
       ],
       "en": [
-        "Listen carefully, because I won't say it twice. This is Edgar David Velasco Pinzón: a senior backend engineer with over twelve years mastering Java, Spring Boot and microservices. An elite warrior. Unlike you.",
+        "Listen carefully, because I won't say it twice. This is Edgar David Velasco Pinzón: a senior backend engineer with over twelve years mastering Java, Spring Boot and microservices. An elite warrior. Let's see if you can keep up.",
         "His battle record: remote projects for Spain in healthcare, telecom and government. Before that, banking, insurance and the Colombia Stock Exchange. Critical systems. No bug lived to tell the tale.",
         "His techniques: hexagonal architecture, REST APIs, Kafka, SQS, AWS, Azure, Docker, Kubernetes and CI/CD. He trained each one until he broke past his own limits. A warrior's pride accepts nothing less.",
-        "His projects on GitHub: banking APIs, Kafka, dot NET microservices and Rumi, a finance app. Filter them by technology… if your level is even high enough to keep up.",
-        "You think you're a developer? Ha. Prove it in the terminal. Type help, and don't waste my time, weakling.",
+        "His projects on GitHub: banking APIs, Kafka, dot NET microservices and Rumi, a finance app. Filter them by technology… and let's see if you can keep pace.",
+        "Are you a developer? Then prove it in the terminal. Type help and begin your training.",
         "You've seen enough. If you have a project worthy of his level, reach out. But don't be slow: an elite warrior waits for no one."
       ]
     },
     "welcome": {
       "es": [
-        "Hmph. Así que otro visitante se atreve a entrar. Bienvenido al portafolio de Edgar David Velasco Pinzón. Demuéstrame que no eres tan débil como pareces."
+        "Hmph. Así que otro visitante se atreve a entrar. Bienvenido al portafolio de Edgar David Velasco Pinzón. Muéstrame de qué estás hecho."
       ],
       "en": [
-        "Hmph. So another visitor dares to enter. Welcome to Edgar David Velasco Pinzón's portfolio. Show me you're not as weak as you look."
+        "Hmph. So another visitor dares to enter. Welcome to Edgar David Velasco Pinzón's portfolio. Show me what you're made of."
       ]
     },
     "ack": {
@@ -916,14 +916,14 @@
     },
     "error": {
       "es": [
-        "¿Eso es todo? Patético. Ese comando ni siquiera existe.",
-        "Debilucho. Hasta un soldado raso escribe mejor que tú. Prueba con help.",
-        "No me hagas reír. Inténtalo otra vez, y esta vez con orgullo."
+        "¿Eso es todo? Ese comando no existe. Concéntrate.",
+        "Un guerrero también falla, pero se levanta. Prueba con help.",
+        "Ese golpe no acertó. Inténtalo otra vez, y esta vez con orgullo."
       ],
       "en": [
-        "Is that all? Pathetic. That command doesn't even exist.",
-        "Weakling. Even a foot soldier types better than you. Try help.",
-        "Don't make me laugh. Try again, and this time with some pride."
+        "Is that all? That command doesn't exist. Focus.",
+        "Even warriors miss, but they get back up. Try help.",
+        "That strike missed. Try again, and this time with some pride."
       ]
     },
     "hire": {
@@ -1135,8 +1135,8 @@ const warrior = (() => {
     used.add(cmd);
     render(true);
     if (before < 50 && power >= 50 && power < 100) setTimeout(() => print(T(
-      '<span class="wp">⚔ Tu poder ha aumentado…</span> aunque sigue siendo insignificante. Sigue explorando.',
-      '<span class="wp">⚔ Your power has increased…</span> though it is still insignificant. Keep exploring.'
+      '<span class="wp">⚔ Tu poder ha aumentado…</span> pero aún puedes llegar más lejos. Sigue explorando.',
+      '<span class="wp">⚔ Your power has increased…</span> but you can still go further. Keep exploring.'
     )), 300);
     if (power >= 100) {
       maxed = true;
@@ -1541,7 +1541,7 @@ Try <span class="c">tour</span> for a voice-guided walkthrough.
     if (!soundOn) setSound(true);
     setPersona(persona === 'guerrero' ? 'vela' : 'guerrero', true);
     return persona === 'guerrero'
-      ? T('<span class="ok">⚔️ Modo guerrero activado.</span> Demuéstrame que no eres tan débil como pareces.', '<span class="ok">⚔️ Warrior mode on.</span> Show me you\'re not as weak as you look.')
+      ? T('<span class="ok">⚔️ Modo guerrero activado.</span> Muéstrame de qué estás hecho.', '<span class="ok">⚔️ Warrior mode on.</span> Show me what you\'re made of.')
       : T('Modo formal restablecido. VELA a su servicio.', 'Formal mode restored. VELA at your service.');
   },
   share: () => { window.open(waShareUrl(), '_blank', 'noopener'); return T('Abriendo WhatsApp para compartir…', 'Opening WhatsApp to share…'); },
@@ -1580,8 +1580,8 @@ function run(line) {
   } else {
     errCount++;
     if (persona === 'guerrero') print(T(
-      `<span class="err">⚔ ¿«${esc(raw)}»? Ese comando no existe, debilucho.</span> Escribe <span class="c">help</span>` + (errCount % 3 === 0 ? ` o <span class="c">hint</span> si tanto te cuesta` : ''),
-      `<span class="err">⚔ "${esc(raw)}"? That command doesn't exist, weakling.</span> Type <span class="c">help</span>` + (errCount % 3 === 0 ? ` or <span class="c">hint</span> if it's that hard` : '')
+      `<span class="err">⚔ ¿«${esc(raw)}»? Ese comando no existe, guerrero.</span> Escribe <span class="c">help</span>` + (errCount % 3 === 0 ? ` o <span class="c">hint</span> si necesitas una pista` : ''),
+      `<span class="err">⚔ "${esc(raw)}"? That command doesn't exist, warrior.</span> Type <span class="c">help</span>` + (errCount % 3 === 0 ? ` or <span class="c">hint</span> if you need a clue` : '')
     ));
     else print(T(
       `<span class="err">comando no encontrado: ${esc(raw)}</span> · escribe <span class="c">help</span>` + (errCount % 3 === 0 ? ` o <span class="c">hint</span> si buscas los secretos` : ''),
